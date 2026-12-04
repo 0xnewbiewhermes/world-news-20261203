@@ -1,0 +1,10 @@
+*.html
+*.log
+*.tar.gz
+out/
+tmp/
+preview/
+work/
+node_modules/
+.DS_Store
+Thumbs.db
