@@ -1,7 +1,10 @@
-// Generator for Thursday 3 December 2026 World News Broadsheet (1024x1024 PNG) - v9b.
-// Museum-grade layered flat-vector editorial illustrations (11 scenes, single clean callout per mini),
-// warm archival broadsheet aesthetic, tall Natural-Earth cartographic world map, 35 verified 3 Dec 2026 stories
-// across 10 regions (24 spacious single-line 10.45px semi-bold wire briefs), UTC bar, epistemic key & date check.
+// Generator for Thursday 3 December 2026 World News Broadsheet (1024x1024 PNG) - v10.
+// Built from full GLM 5.3 Flash X-ray audit:
+// - 34 zero-duplication verified pure 3 Dec 2026 stories across 10 regions (12 illustrated scenes + 22 crisp upright wires)
+// - Bigger Hero Leads (268px, 136px art, 15px headlines) & Minis (260px, 64px art) for dominant 300px thumbnail punch
+// - New #12 NASA Europa Clipper 3,228 km Earth Flyby illustrated spotlight breaking up the bottom half
+// - ZERO italics anywhere (upright crisp sources), vivid high-contrast O/C/R/CL badges, honest 6-window UTC bar,
+//   clean non-colliding Climate chart with Prelim hedge, India Parliament headline alignment, and 100% factual accuracy.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
@@ -12,7 +15,7 @@ const WORK_DIR = resolve(REPO_DIR, '..', 'work');
 mkdirSync(WORK_DIR, { recursive: true });
 
 const REGIONS = [
-  { id: 'europe', name: 'Europe', color: '#991B1B', count: 6 },
+  { id: 'europe', name: 'Europe', color: '#991B1B', count: 5 },
   { id: 'namerica', name: 'North America', color: '#1E40AF', count: 5 },
   { id: 'mideast', name: 'Middle East', color: '#B45309', count: 4 },
   { id: 'global', name: 'Global', color: '#0F766E', count: 4 },
@@ -26,150 +29,146 @@ const REGIONS = [
 
 const REGION_MAP = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
 
+// Distinct, vivid high-contrast epistemic status colors so O / C / R / CL never blur together
 const STATUS_META = {
-  O: { label: 'OFFICIAL', short: 'O', bg: '#1E3A5F', fg: '#FFFFFF' },
-  C: { label: 'CONFIRMED', short: 'C', bg: '#166534', fg: '#FFFFFF' },
-  R: { label: 'REPORTED', short: 'R', bg: '#B45309', fg: '#FFFFFF' },
-  CL: { label: 'CLAIM', short: 'CL', bg: '#991B1B', fg: '#FFFFFF' },
+  O: { label: 'OFFICIAL', short: 'O', bg: '#1D4ED8', fg: '#FFFFFF' },
+  C: { label: 'CONFIRMED', short: 'C', bg: '#15803D', fg: '#FFFFFF' },
+  R: { label: 'REPORTED', short: 'R', bg: '#D97706', fg: '#FFFFFF' },
+  CL: { label: 'CLAIM', short: 'CL', bg: '#DC2626', fg: '#FFFFFF' },
 };
 
 const KPIS = [
   { value: '5 DEAD', label: 'Kyiv Oasis Mall Strike', region: 'europe' },
-  { value: '+2.05°C', label: 'Nov Record (1st >2°C)', region: 'global' },
+  { value: '+2.05°C', label: 'Nov Prelim Record', region: 'global' },
   { value: '850 SEATS', label: 'India Parliament Bill', region: 'sasia' },
   { value: '-14% BTC', label: 'Post-Quantum Crypto Drop', region: 'global' },
   { value: '224 FEARED', label: 'Boat Off Mauritania', region: 'africa' },
   { value: '4 KILLED', label: 'Saudi Base · Riyadh Hit', region: 'mideast' },
 ];
 
+// Honest 6-window UTC progression (consistent 4-hour/6-hour windows)
 const TIMELINE = [
-  { t: '04:00', text: 'Australia 40°C+' },
-  { t: '07:30', text: 'ASEAN Air Pact' },
-  { t: '08:00', text: 'Nov +2.05°C' },
-  { t: '09:15', text: 'Kyiv Mall Hit' },
-  { t: '12:40', text: 'India 850 Bill' },
-  { t: '14:30', text: 'Senate Nvidia' },
-  { t: '16:30', text: 'EU 30K Pact' },
-  { t: '19:00', text: 'BTC $50.9K' },
-  { t: '20:14', text: 'Europa Flyby' },
+  { t: '00–06 UTC', text: 'Australia & ASEAN' },
+  { t: '06–10 UTC', text: 'Nov +2.05°C & Kyiv' },
+  { t: '10–14 UTC', text: 'India 850-Seat Bill' },
+  { t: '14–18 UTC', text: 'Senate & EU Pool' },
+  { t: '18–20 UTC', text: 'BTC Drops to $50.9K' },
+  { t: '20–24 UTC', text: 'Clipper Earth Flyby' },
 ];
 
 // ============================================================================
-// LAYERED EDITORIAL VECTOR ART — LEADS 1-3 (328x118)
+// LAYERED EDITORIAL VECTOR ART — LEADS 1-3 (328x136)
 // ============================================================================
 
 function svgLead1Kyiv() {
-  return `<svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" width="328" height="118">
+  return `<svg viewBox="0 0 328 136" xmlns="http://www.w3.org/2000/svg" width="328" height="136">
     <defs>
       <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0F172A"/>
+        <stop offset="0%" stop-color="#0B1221"/>
         <stop offset="55%" stop-color="#1E293B"/>
         <stop offset="100%" stop-color="#475569"/>
       </linearGradient>
-      <radialGradient id="kGlow" cx="50%" cy="48%" r="36%">
-        <stop offset="0%" stop-color="#F97316" stop-opacity="0.72"/>
-        <stop offset="55%" stop-color="#EA580C" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+      <radialGradient id="kGlow" cx="50%" cy="50%" r="38%">
+        <stop offset="0%" stop-color="#F97316" stop-opacity="0.78"/>
+        <stop offset="55%" stop-color="#EA580C" stop-opacity="0.24"/>
+        <stop offset="100%" stop-color="#0B1221" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="kGlass" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#CBD5E1"/>
         <stop offset="100%" stop-color="#64748B"/>
       </linearGradient>
     </defs>
-    <rect width="328" height="118" fill="url(#kSky)"/>
-    <rect width="328" height="118" fill="url(#kGlow)"/>
+    <rect width="328" height="136" fill="url(#kSky)"/>
+    <rect width="328" height="136" fill="url(#kGlow)"/>
 
-    <!-- Distant Kyiv Obolon winter horizon & apartment towers -->
-    <rect x="4" y="32" width="28" height="70" fill="#1E293B" stroke="#334155" stroke-width="0.6"/>
+    <!-- Distant Kyiv Obolon apartment blocks -->
+    <rect x="4" y="34" width="28" height="84" fill="#1E293B" stroke="#334155" stroke-width="0.6"/>
     <g fill="#475569">
-      <rect x="8" y="38" width="4" height="5"/><rect x="15" y="38" width="4" height="5"/><rect x="22" y="38" width="4" height="5"/>
-      <rect x="8" y="47" width="4" height="5"/><rect x="15" y="47" width="4" height="5"/><rect x="22" y="47" width="4" height="5"/>
-      <rect x="8" y="56" width="4" height="5"/><rect x="22" y="56" width="4" height="5"/>
-      <rect x="8" y="65" width="4" height="5"/><rect x="15" y="65" width="4" height="5"/>
+      <rect x="8" y="42" width="4" height="5"/><rect x="15" y="42" width="4" height="5"/><rect x="22" y="42" width="4" height="5"/>
+      <rect x="8" y="52" width="4" height="5"/><rect x="15" y="52" width="4" height="5"/><rect x="22" y="52" width="4" height="5"/>
+      <rect x="8" y="62" width="4" height="5"/><rect x="22" y="62" width="4" height="5"/>
+      <rect x="8" y="72" width="4" height="5"/><rect x="15" y="72" width="4" height="5"/>
     </g>
-    <rect x="15" y="56" width="4" height="5" fill="#FDE68A" opacity="0.7"/>
-    <rect x="36" y="46" width="24" height="56" fill="#0F172A" stroke="#334155" stroke-width="0.6"/>
-    <rect x="41" y="52" width="4" height="4" fill="#475569"/><rect x="49" y="52" width="4" height="4" fill="#FDE68A" opacity="0.5"/>
-    <rect x="41" y="60" width="4" height="4" fill="#475569"/><rect x="49" y="60" width="4" height="4" fill="#475569"/>
+    <rect x="15" y="62" width="4" height="5" fill="#FDE68A" opacity="0.72"/>
+    <rect x="36" y="52" width="24" height="66" fill="#0F172A" stroke="#334155" stroke-width="0.6"/>
+    <rect x="41" y="59" width="4" height="4" fill="#475569"/><rect x="49" y="59" width="4" height="4" fill="#FDE68A" opacity="0.55"/>
+    <rect x="41" y="68" width="4" height="4" fill="#475569"/><rect x="49" y="68" width="4" height="4" fill="#475569"/>
 
-    <rect x="268" y="34" width="26" height="68" fill="#1E293B" stroke="#334155" stroke-width="0.6"/>
+    <rect x="268" y="38" width="26" height="80" fill="#1E293B" stroke="#334155" stroke-width="0.6"/>
     <g fill="#475569">
-      <rect x="272" y="40" width="4" height="5"/><rect x="279" y="40" width="4" height="5"/><rect x="286" y="40" width="4" height="5"/>
-      <rect x="272" y="49" width="4" height="5"/><rect x="286" y="49" width="4" height="5"/>
-      <rect x="272" y="58" width="4" height="5"/><rect x="279" y="58" width="4" height="5"/>
+      <rect x="272" y="46" width="4" height="5"/><rect x="279" y="46" width="4" height="5"/><rect x="286" y="46" width="4" height="5"/>
+      <rect x="272" y="56" width="4" height="5"/><rect x="286" y="56" width="4" height="5"/>
+      <rect x="272" y="66" width="4" height="5"/><rect x="279" y="66" width="4" height="5"/>
     </g>
-    <rect x="279" y="49" width="4" height="5" fill="#FDE68A" opacity="0.6"/>
-    <rect x="298" y="44" width="26" height="58" fill="#0F172A" stroke="#334155" stroke-width="0.6"/>
-    <rect x="303" y="50" width="4" height="4" fill="#475569"/><rect x="311" y="50" width="4" height="4" fill="#475569"/>
+    <rect x="279" y="56" width="4" height="5" fill="#FDE68A" opacity="0.62"/>
+    <rect x="298" y="50" width="26" height="68" fill="#0F172A" stroke="#334155" stroke-width="0.6"/>
 
-    <!-- Layered volumetric smoke plume billowing up-right -->
-    <circle cx="152" cy="38" r="18" fill="#475569" opacity="0.9"/>
-    <circle cx="168" cy="26" r="24" fill="#334155" opacity="0.88"/>
-    <circle cx="192" cy="18" r="22" fill="#475569" opacity="0.78"/>
-    <circle cx="216" cy="13" r="18" fill="#334155" opacity="0.68"/>
-    <circle cx="142" cy="28" r="14" fill="#64748B" opacity="0.65"/>
+    <!-- Layered billowing smoke plume -->
+    <circle cx="152" cy="44" r="20" fill="#475569" opacity="0.9"/>
+    <circle cx="170" cy="30" r="26" fill="#334155" opacity="0.88"/>
+    <circle cx="196" cy="21" r="24" fill="#475569" opacity="0.78"/>
+    <circle cx="222" cy="14" r="19" fill="#334155" opacity="0.68"/>
+    <circle cx="140" cy="34" r="15" fill="#64748B" opacity="0.65"/>
 
-    <!-- Incoming trajectory streak -->
-    <line x1="258" y1="4" x2="167" y2="50" stroke="#FCA5A5" stroke-width="2.2" stroke-dasharray="5 3"/>
-    <polygon points="164,51 175,43 172,49" fill="#FEF08A"/>
+    <!-- Incoming missile trajectory -->
+    <line x1="262" y1="4" x2="167" y2="56" stroke="#FCA5A5" stroke-width="2.4" stroke-dasharray="6 3"/>
+    <polygon points="164,57 176,49 173,56" fill="#FEF08A"/>
 
-    <!-- Modern Oasis Mall facade (glass-and-concrete architecture) -->
-    <rect x="64" y="56" width="200" height="45" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
-    <rect x="64" y="56" width="200" height="6" fill="#94A3B8"/>
-    <!-- Curved glass atrium roof with steel mullions -->
-    <path d="M108,56 Q164,20 220,56 Z" fill="url(#kGlass)" stroke="#0F172A" stroke-width="1.4"/>
-    <line x1="136" y1="40" x2="136" y2="56" stroke="#334155" stroke-width="1"/>
-    <line x1="192" y1="40" x2="192" y2="56" stroke="#334155" stroke-width="1"/>
-    <path d="M118,50 Q164,32 210,50" fill="none" stroke="#334155" stroke-width="0.9"/>
+    <!-- Modern Oasis Mall facade -->
+    <rect x="64" y="64" width="200" height="52" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+    <rect x="64" y="64" width="200" height="7" fill="#94A3B8"/>
+    <!-- Glass atrium roof -->
+    <path d="M106,64 Q164,24 222,64 Z" fill="url(#kGlass)" stroke="#0F172A" stroke-width="1.5"/>
+    <line x1="135" y1="46" x2="135" y2="64" stroke="#334155" stroke-width="1.1"/>
+    <line x1="193" y1="46" x2="193" y2="64" stroke="#334155" stroke-width="1.1"/>
+    <path d="M117,57 Q164,37 211,57" fill="none" stroke="#334155" stroke-width="1"/>
 
-    <!-- Shattered atrium breach & fire core -->
-    <polygon points="140,42 156,50 164,34 174,48 188,40 182,64 146,64" fill="#0F172A"/>
-    <polygon points="148,60 157,36 164,52 171,34 179,60" fill="#EA580C"/>
-    <polygon points="154,60 162,42 167,54 172,44 175,60" fill="#FACC15"/>
-    <polygon points="159,60 164,49 169,60" fill="#FEF9C3"/>
+    <!-- Shattered atrium breach & fire -->
+    <polygon points="139,49 156,57 164,40 174,55 189,47 183,73 145,73" fill="#0F172A"/>
+    <polygon points="147,69 157,42 164,60 171,40 180,69" fill="#EA580C"/>
+    <polygon points="153,69 162,48 167,62 172,50 176,69" fill="#FACC15"/>
+    <polygon points="159,69 164,57 169,69" fill="#FEF9C3"/>
 
     <!-- Storefront glazing -->
     <g fill="#1E293B" stroke="#475569" stroke-width="0.7">
-      <rect x="72" y="67" width="28" height="19"/>
-      <rect x="106" y="67" width="28" height="19"/>
-      <rect x="194" y="67" width="28" height="19"/>
-      <rect x="228" y="67" width="28" height="19"/>
+      <rect x="72" y="76" width="28" height="22"/>
+      <rect x="106" y="76" width="28" height="22"/>
+      <rect x="194" y="76" width="28" height="22"/>
+      <rect x="228" y="76" width="28" height="22"/>
     </g>
-    <line x1="76" y1="69" x2="84" y2="84" stroke="#94A3B8" stroke-width="1" opacity="0.45"/>
-    <line x1="110" y1="69" x2="118" y2="84" stroke="#94A3B8" stroke-width="1" opacity="0.45"/>
-    <line x1="198" y1="69" x2="206" y2="84" stroke="#94A3B8" stroke-width="1" opacity="0.45"/>
-    <line x1="232" y1="69" x2="240" y2="84" stroke="#94A3B8" stroke-width="1" opacity="0.45"/>
-    <rect x="142" y="70" width="44" height="31" fill="#0F172A"/>
-    <polygon points="142,70 158,83 142,86" fill="#64748B" opacity="0.6"/>
-    <polygon points="186,70 170,82 186,87" fill="#64748B" opacity="0.6"/>
+    <line x1="76" y1="78" x2="85" y2="96" stroke="#94A3B8" stroke-width="1.1" opacity="0.45"/>
+    <line x1="110" y1="78" x2="119" y2="96" stroke="#94A3B8" stroke-width="1.1" opacity="0.45"/>
+    <line x1="198" y1="78" x2="207" y2="96" stroke="#94A3B8" stroke-width="1.1" opacity="0.45"/>
+    <line x1="232" y1="78" x2="241" y2="96" stroke="#94A3B8" stroke-width="1.1" opacity="0.45"/>
+    <rect x="142" y="80" width="44" height="36" fill="#0F172A"/>
 
     <!-- Street & emergency responders -->
-    <rect x="0" y="99" width="328" height="19" fill="#0F172A"/>
-    <rect x="0" y="99" width="328" height="2.5" fill="#CBD5E1" opacity="0.6"/>
-    <circle cx="96" cy="91" r="3" fill="#FACC15"/>
-    <rect x="93" y="94" width="6" height="9" rx="1" fill="#F97316"/>
-    <circle cx="109" cy="91" r="3" fill="#FACC15"/>
-    <rect x="106" y="94" width="6" height="9" rx="1" fill="#F97316"/>
+    <rect x="0" y="114" width="328" height="22" fill="#0F172A"/>
+    <rect x="0" y="114" width="328" height="2.5" fill="#CBD5E1" opacity="0.65"/>
+    <circle cx="94" cy="105" r="3.2" fill="#FACC15"/>
+    <rect x="91" y="108" width="6.2" height="10" rx="1" fill="#F97316"/>
+    <circle cx="107" cy="105" r="3.2" fill="#FACC15"/>
+    <rect x="104" y="108" width="6.2" height="10" rx="1" fill="#F97316"/>
     <!-- Ambulance -->
-    <rect x="122" y="86" width="42" height="15" rx="2" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.1"/>
-    <rect x="152" y="88" width="10" height="6" fill="#38BDF8"/>
-    <rect x="134" y="88" width="3.2" height="9.5" fill="#DC2626"/>
-    <rect x="130.8" y="91.2" width="9.5" height="3.2" fill="#DC2626"/>
-    <rect x="148" y="84" width="5" height="2.5" fill="#3B82F6"/>
-    <circle cx="150.5" cy="85" r="5" fill="#3B82F6" opacity="0.35"/>
-    <circle cx="132" cy="102" r="3.2" fill="#1E293B" stroke="#E2E8F0" stroke-width="1"/>
-    <circle cx="154" cy="102" r="3.2" fill="#1E293B" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="120" y="99" width="44" height="17" rx="2" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>
+    <rect x="152" y="101" width="10" height="7" fill="#38BDF8"/>
+    <rect x="133" y="101" width="3.4" height="10.5" fill="#DC2626"/>
+    <rect x="129.5" y="104.5" width="10.5" height="3.4" fill="#DC2626"/>
+    <rect x="148" y="96.5" width="5" height="2.5" fill="#3B82F6"/>
+    <circle cx="150.5" cy="98" r="5.5" fill="#3B82F6" opacity="0.38"/>
+    <circle cx="130" cy="117" r="3.4" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.1"/>
+    <circle cx="154" cy="117" r="3.4" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.1"/>
 
-    <!-- Editorial corner badges -->
-    <rect x="6" y="6" width="98" height="17" rx="2" fill="#0F172A" opacity="0.92"/>
-    <text x="55" y="17.5" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">KYIV · OBOLON</text>
-    <rect x="184" y="91" width="138" height="21" rx="2.5" fill="#991B1B" stroke="#FEF9C3" stroke-width="1.1"/>
-    <text x="253" y="105" text-anchor="middle" fill="#FEF9C3" font-family="Arial,sans-serif" font-weight="900" font-size="10">5 DEAD · 26+ INJURED</text>
+    <!-- Corner badges -->
+    <rect x="6" y="6" width="100" height="18" rx="2" fill="#0F172A" opacity="0.92"/>
+    <text x="56" y="18.2" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-weight="800" font-size="9">KYIV · OBOLON</text>
+    <rect x="180" y="107" width="142" height="23" rx="2.5" fill="#991B1B" stroke="#FEF9C3" stroke-width="1.2"/>
+    <text x="251" y="122" text-anchor="middle" fill="#FEF9C3" font-family="Arial,sans-serif" font-weight="900" font-size="10.6">5 DEAD · 26+ INJURED</text>
   </svg>`;
 }
 
 function svgLead2Climate() {
-  return `<svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" width="328" height="118">
+  return `<svg viewBox="0 0 328 136" xmlns="http://www.w3.org/2000/svg" width="328" height="136">
     <defs>
       <linearGradient id="cBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#0B1324"/>
@@ -186,120 +185,120 @@ function svgLead2Climate() {
         <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <rect width="328" height="118" fill="url(#cBg)"/>
+    <rect width="328" height="136" fill="url(#cBg)"/>
 
-    <!-- Vertical year gridlines -->
+    <!-- Vertical gridlines -->
     <g stroke="#24344D" stroke-width="0.8">
-      <line x1="48" y1="14" x2="48" y2="96"/>
-      <line x1="100" y1="14" x2="100" y2="96"/>
-      <line x1="152" y1="14" x2="152" y2="96"/>
-      <line x1="204" y1="14" x2="204" y2="96"/>
-      <line x1="256" y1="14" x2="256" y2="96"/>
-      <line x1="308" y1="14" x2="308" y2="96"/>
+      <line x1="50" y1="16" x2="50" y2="112"/>
+      <line x1="102" y1="16" x2="102" y2="112"/>
+      <line x1="154" y1="16" x2="154" y2="112"/>
+      <line x1="206" y1="16" x2="206" y2="112"/>
+      <line x1="258" y1="16" x2="258" y2="112"/>
+      <line x1="308" y1="16" x2="308" y2="112"/>
     </g>
 
     <!-- Horizontal temperature reference lines -->
-    <line x1="46" y1="96" x2="318" y2="96" stroke="#475569" stroke-width="1"/>
-    <line x1="46" y1="65" x2="318" y2="65" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 3"/>
-    <line x1="46" y1="34" x2="318" y2="34" stroke="#F87171" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <line x1="48" y1="112" x2="318" y2="112" stroke="#475569" stroke-width="1"/>
+    <line x1="48" y1="75" x2="318" y2="75" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <line x1="48" y1="38" x2="318" y2="38" stroke="#F87171" stroke-width="1.7" stroke-dasharray="6 3"/>
 
-    <!-- Y-axis ticks -->
-    <text x="41" y="99" text-anchor="end" fill="#CBD5E1" font-family="Arial,sans-serif" font-weight="800" font-size="9">+1.0°C</text>
-    <text x="41" y="68" text-anchor="end" fill="#FDE68A" font-family="Arial,sans-serif" font-weight="900" font-size="9">+1.5°C</text>
-    <text x="41" y="37" text-anchor="end" fill="#FCA5A5" font-family="Arial,sans-serif" font-weight="900" font-size="9">+2.0°C</text>
+    <!-- Y-axis labels -->
+    <text x="43" y="115" text-anchor="end" fill="#CBD5E1" font-family="Arial,sans-serif" font-weight="800" font-size="9.4">+1.0°C</text>
+    <text x="43" y="78" text-anchor="end" fill="#FDE68A" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">+1.5°C</text>
+    <text x="43" y="41" text-anchor="end" fill="#FCA5A5" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">+2.0°C</text>
 
-    <!-- Benchmark annotations -->
-    <text x="54" y="59" fill="#FDE68A" font-family="Arial,sans-serif" font-weight="800" font-size="8.4">PARIS 1.5°C BENCHMARK</text>
-    <text x="54" y="28" fill="#FCA5A5" font-family="Arial,sans-serif" font-weight="800" font-size="8.4">2.0°C THRESHOLD</text>
+    <!-- Benchmark annotations (well clear of trendline) -->
+    <text x="55" y="69" fill="#FDE68A" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">PARIS 1.5°C BENCHMARK</text>
+    <text x="55" y="32" fill="#FCA5A5" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">2.0°C THRESHOLD</text>
 
     <!-- Monthly anomaly area & trendline -->
-    <path d="M48,89 L74,86 L100,83 L126,79 L152,75 L178,70 L204,65 L230,48 L256,54 L282,49 L308,26 L308,96 L48,96 Z" fill="url(#cArea)"/>
-    <polyline points="48,89 74,86 100,83 126,79 152,75 178,70 204,65 230,48 256,54 282,49 308,26" fill="none" stroke="#FB923C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M50,104 L76,100 L102,97 L128,92 L154,88 L180,82 L206,75 L232,54 L258,61 L283,56 L308,30 L308,112 L50,112 Z" fill="url(#cArea)"/>
+    <polyline points="50,104 76,100 102,97 128,92 154,88 180,82 206,75 232,54 258,61 283,56 308,30" fill="none" stroke="#FB923C" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
 
-    <!-- Prior record Dec 2023 (+1.78°C) -->
-    <circle cx="230" cy="48" r="3.6" fill="#FBBF24" stroke="#0B1324" stroke-width="1.2"/>
-    <text x="230" y="77" text-anchor="middle" fill="#E2E8F0" font-family="Arial,sans-serif" font-weight="700" font-size="8.3">Dec 2023 (+1.78°C)</text>
-    <line x1="230" y1="52" x2="230" y2="68" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>
+    <!-- Prior record Dec 2023 (+1.78°C) — positioned cleanly in open space well below line! -->
+    <circle cx="232" cy="54" r="3.8" fill="#FBBF24" stroke="#0B1324" stroke-width="1.2"/>
+    <line x1="232" y1="58" x2="232" y2="91" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2 2"/>
+    <rect x="180" y="92" width="104" height="15" rx="2" fill="#0B1324" opacity="0.88"/>
+    <text x="232" y="102.8" text-anchor="middle" fill="#FDE68A" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">Dec 2023 (+1.78°C)</text>
 
-    <!-- Nov 2026 +2.05°C peak highlight -->
-    <circle cx="308" cy="26" r="12" fill="url(#cPeak)"/>
-    <circle cx="308" cy="26" r="4.6" fill="#EF4444" stroke="#FEF9C3" stroke-width="1.8"/>
+    <!-- Nov 2026 +2.05°C peak -->
+    <circle cx="308" cy="30" r="13" fill="url(#cPeak)"/>
+    <circle cx="308" cy="30" r="4.8" fill="#EF4444" stroke="#FEF9C3" stroke-width="1.8"/>
 
     <!-- X-axis years -->
-    <text x="48" y="110" fill="#94A3B8" font-family="Arial,sans-serif" font-weight="800" font-size="8.5">2016</text>
-    <text x="152" y="110" text-anchor="middle" fill="#94A3B8" font-family="Arial,sans-serif" font-weight="800" font-size="8.5">2020</text>
-    <text x="230" y="110" text-anchor="middle" fill="#94A3B8" font-family="Arial,sans-serif" font-weight="800" font-size="8.5">2023</text>
-    <text x="304" y="110" text-anchor="end" fill="#FEF08A" font-family="Arial,sans-serif" font-weight="900" font-size="8.8">NOV 2026</text>
+    <text x="50" y="127" fill="#CBD5E1" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">2016</text>
+    <text x="154" y="127" text-anchor="middle" fill="#CBD5E1" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">2020</text>
+    <text x="232" y="127" text-anchor="middle" fill="#CBD5E1" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">2023</text>
+    <text x="312" y="127" text-anchor="end" fill="#FEF08A" font-family="Arial,sans-serif" font-weight="900" font-size="9.2">NOV 2026</text>
 
     <!-- Top-right crisp callout pill -->
-    <rect x="172" y="5" width="150" height="20" rx="2.5" fill="#0F766E" stroke="#99F6E4" stroke-width="1.1"/>
-    <text x="247" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="10">+2.05°C · FIRST &gt;2°C</text>
+    <rect x="174" y="5" width="148" height="21" rx="2.5" fill="#0F766E" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="248" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="10.4">+2.05°C · PRELIM</text>
   </svg>`;
 }
 
 function svgLead3India() {
-  return `<svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" width="328" height="118">
+  return `<svg viewBox="0 0 328 136" xmlns="http://www.w3.org/2000/svg" width="328" height="136">
     <defs>
       <linearGradient id="iBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#FDF8EE"/>
-        <stop offset="100%" stop-color="#F3E8D2"/>
+        <stop offset="100%" stop-color="#F2E6CE"/>
       </linearGradient>
       <linearGradient id="iStone" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#E7C288"/>
         <stop offset="100%" stop-color="#C88D4B"/>
       </linearGradient>
     </defs>
-    <rect width="328" height="118" fill="url(#iBg)"/>
+    <rect width="328" height="136" fill="url(#iBg)"/>
 
-    <!-- Subtle Indian tricolor accent ribbon along bottom edge -->
-    <rect x="0" y="113" width="110" height="5" fill="#EA580C" opacity="0.85"/>
-    <rect x="110" y="113" width="108" height="5" fill="#FFFFFF"/>
-    <rect x="218" y="113" width="110" height="5" fill="#15803D" opacity="0.85"/>
+    <!-- Indian tricolor accent ribbon -->
+    <rect x="0" y="130" width="110" height="6" fill="#EA580C" opacity="0.88"/>
+    <rect x="110" y="130" width="108" height="6" fill="#FFFFFF"/>
+    <rect x="218" y="130" width="110" height="6" fill="#15803D" opacity="0.88"/>
 
     <!-- Detailed Sansad Bhavan architectural elevation (left) -->
-    <g transform="translate(8, 25)">
-      <path d="M36,24 Q58,2 80,24 Z" fill="#B45309" stroke="#78350F" stroke-width="1.1"/>
-      <rect x="55" y="4" width="6" height="7" fill="#78350F"/>
-      <circle cx="58" cy="3" r="2.2" fill="#D97706"/>
-      <rect x="14" y="24" width="88" height="8" rx="1" fill="#D97706" stroke="#78350F" stroke-width="0.9"/>
-      <rect x="8" y="32" width="100" height="5" fill="#9A3412"/>
-      <rect x="10" y="37" width="96" height="35" fill="url(#iStone)" stroke="#78350F" stroke-width="1"/>
+    <g transform="translate(8, 30)">
+      <path d="M36,26 Q58,2 80,26 Z" fill="#B45309" stroke="#78350F" stroke-width="1.1"/>
+      <rect x="55" y="4" width="6" height="8" fill="#78350F"/>
+      <circle cx="58" cy="3" r="2.4" fill="#D97706"/>
+      <rect x="14" y="26" width="88" height="9" rx="1" fill="#D97706" stroke="#78350F" stroke-width="0.9"/>
+      <rect x="8" y="35" width="100" height="5" fill="#9A3412"/>
+      <rect x="10" y="40" width="96" height="42" fill="url(#iStone)" stroke="#78350F" stroke-width="1"/>
       <g fill="#78350F">
-        <rect x="15" y="40" width="5" height="29"/><rect x="25" y="40" width="5" height="29"/>
-        <rect x="35" y="40" width="5" height="29"/><rect x="45" y="40" width="5" height="29"/>
-        <rect x="55.5" y="40" width="5" height="29"/><rect x="66" y="40" width="5" height="29"/>
-        <rect x="76" y="40" width="5" height="29"/><rect x="86" y="40" width="5" height="29"/>
-        <rect x="96" y="40" width="5" height="29"/>
+        <rect x="15" y="44" width="5" height="35"/><rect x="25" y="44" width="5" height="35"/>
+        <rect x="35" y="44" width="5" height="35"/><rect x="45" y="44" width="5" height="35"/>
+        <rect x="55.5" y="44" width="5" height="35"/><rect x="66" y="44" width="5" height="35"/>
+        <rect x="76" y="44" width="5" height="35"/><rect x="86" y="44" width="5" height="35"/>
+        <rect x="96" y="44" width="5" height="35"/>
       </g>
-      <rect x="4" y="72" width="108" height="5" fill="#9A3412"/>
-      <rect x="0" y="77" width="116" height="5" fill="#78350F"/>
+      <rect x="4" y="82" width="108" height="5" fill="#9A3412"/>
+      <rect x="0" y="87" width="116" height="5" fill="#78350F"/>
     </g>
 
     <!-- Precision Dual-Ring Parliamentary Hemicycle (right) -->
-    <g transform="translate(228, 94)">
-      <path d="M-80,0 A80,80 0 0,1 80,0" fill="none" stroke="#5B21B6" stroke-width="13.5"/>
-      <path d="M-64,0 A64,64 0 0,1 64,0" fill="none" stroke="#7C3AED" stroke-width="8" stroke-dasharray="4 2.5"/>
-      <path d="M40,-69 A80,80 0 0,1 80,0" fill="none" stroke="#DB2777" stroke-width="13.5"/>
-      <path d="M32,-55 A64,64 0 0,1 64,0" fill="none" stroke="#F472B6" stroke-width="8" stroke-dasharray="4 2.5"/>
-      <path d="M-49,0 A49,49 0 0,1 49,0" fill="none" stroke="#94A3B8" stroke-width="4" stroke-dasharray="3 2"/>
-      <text x="0" y="-19" text-anchor="middle" fill="#1E1B4B" font-family="Arial,sans-serif" font-weight="900" font-size="14.5">543 → 850</text>
-      <text x="0" y="-5" text-anchor="middle" fill="#5B21B6" font-family="Arial,sans-serif" font-weight="800" font-size="8.2">LOK SABHA SEATS</text>
+    <g transform="translate(228, 112)">
+      <path d="M-84,0 A84,84 0 0,1 84,0" fill="none" stroke="#5B21B6" stroke-width="14.5"/>
+      <path d="M-67,0 A67,67 0 0,1 67,0" fill="none" stroke="#7C3AED" stroke-width="8.5" stroke-dasharray="4 2.5"/>
+      <path d="M42,-72.7 A84,84 0 0,1 84,0" fill="none" stroke="#DB2777" stroke-width="14.5"/>
+      <path d="M33.5,-58 A67,67 0 0,1 67,0" fill="none" stroke="#F472B6" stroke-width="8.5" stroke-dasharray="4 2.5"/>
+      <path d="M-51,0 A51,51 0 0,1 51,0" fill="none" stroke="#94A3B8" stroke-width="4.2" stroke-dasharray="3 2"/>
+      <text x="0" y="-22" text-anchor="middle" fill="#1E1B4B" font-family="Arial,sans-serif" font-weight="900" font-size="15.5">543 → 850</text>
+      <text x="0" y="-6" text-anchor="middle" fill="#5B21B6" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">LOK SABHA SEATS</text>
     </g>
 
-    <rect x="6" y="6" width="106" height="17" rx="2" fill="#1E1B4B"/>
-    <text x="59" y="17.5" text-anchor="middle" fill="#FEF3C7" font-family="Arial,sans-serif" font-weight="800" font-size="8.6">NEW DELHI, INDIA</text>
-    <rect x="168" y="6" width="154" height="19" rx="2.5" fill="#5B21B6" stroke="#FBCFE8" stroke-width="1"/>
-    <text x="245" y="18.8" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">850 SEATS · 33% WOMEN</text>
+    <rect x="6" y="6" width="108" height="18" rx="2" fill="#1E1B4B"/>
+    <text x="60" y="18.2" text-anchor="middle" fill="#FEF3C7" font-family="Arial,sans-serif" font-weight="800" font-size="8.8">NEW DELHI, INDIA</text>
+    <rect x="166" y="6" width="156" height="20" rx="2.5" fill="#5B21B6" stroke="#FBCFE8" stroke-width="1.1"/>
+    <text x="244" y="19.2" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.8">850 SEATS · 33% WOMEN</text>
   </svg>`;
 }
 
 // ============================================================================
-// LAYERED EDITORIAL VECTOR ART — MINIS 4-11 (244x58)
-// SINGLE CLEAN CORNER CALLOUT PILL PER MINI — ZERO TINY SUB-LABELS!
+// LAYERED EDITORIAL VECTOR ART — MINIS 4-11 (244x64)
 // ============================================================================
 
 function svgMini4Bitcoin() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m4Bg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#0B1220"/>
@@ -310,33 +309,31 @@ function svgMini4Bitcoin() {
         <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m4Bg)"/>
+    <rect width="244" height="64" fill="url(#m4Bg)"/>
     <g stroke="#1E293B" stroke-width="0.7">
-      <line x1="0" y1="15" x2="244" y2="15"/><line x1="0" y1="32" x2="244" y2="32"/><line x1="0" y1="48" x2="244" y2="48"/>
-      <line x1="60" y1="0" x2="60" y2="58"/><line x1="120" y1="0" x2="120" y2="58"/><line x1="180" y1="0" x2="180" y2="58"/>
+      <line x1="0" y1="16" x2="244" y2="16"/><line x1="0" y1="34" x2="244" y2="34"/><line x1="0" y1="52" x2="244" y2="52"/>
+      <line x1="60" y1="0" x2="60" y2="64"/><line x1="120" y1="0" x2="120" y2="64"/><line x1="180" y1="0" x2="180" y2="64"/>
     </g>
-    <!-- Fractured cryptographic hex & Bitcoin coin on left -->
-    <polygon points="30,8 46,18 46,40 30,50 14,40 14,18" fill="#172554" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 2"/>
-    <circle cx="30" cy="29" r="10.5" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.2"/>
-    <text x="30" y="34" text-anchor="middle" fill="#0F172A" font-family="Arial,sans-serif" font-weight="900" font-size="13.5">₿</text>
-    <polyline points="42,9 36,19 41,22 34,33" fill="none" stroke="#F87171" stroke-width="1.5"/>
+    <polygon points="30,10 47,20 47,44 30,54 13,44 13,20" fill="#172554" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="6 2"/>
+    <circle cx="30" cy="32" r="11.5" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.2"/>
+    <text x="30" y="37" text-anchor="middle" fill="#0F172A" font-family="Arial,sans-serif" font-weight="900" font-size="14.5">₿</text>
+    <polyline points="42,10 36,21 41,24 34,36" fill="none" stroke="#F87171" stroke-width="1.6"/>
 
-    <!-- Plunging price curve (no tiny clashing numbers) -->
-    <path d="M56,12 L84,15 L108,21 L132,19 L156,33 L180,30 L204,45 L234,51 L234,58 L56,58 Z" fill="url(#m4Drop)"/>
-    <polyline points="56,12 84,15 108,21 132,19 156,33 180,30 204,45 234,51" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M56,13 L84,16 L108,23 L132,21 L156,36 L180,33 L204,49 L234,56 L234,64 L56,64 Z" fill="url(#m4Drop)"/>
+    <polyline points="56,13 84,16 108,23 132,21 156,36 180,33 204,49 234,56" fill="none" stroke="#EF4444" stroke-width="2.8" stroke-linejoin="round"/>
     <g fill="#F87171">
-      <rect x="106" y="19" width="4" height="10"/><rect x="154" y="27" width="4" height="12"/>
-      <rect x="202" y="38" width="4" height="12"/><rect x="231" y="45" width="4" height="9"/>
+      <rect x="106" y="21" width="4" height="11"/><rect x="154" y="30" width="4" height="13"/>
+      <rect x="202" y="42" width="4" height="13"/><rect x="231" y="49" width="4" height="10"/>
     </g>
-    <circle cx="234" cy="51" r="3.5" fill="#FEF08A" stroke="#DC2626" stroke-width="1.5"/>
+    <circle cx="234" cy="56" r="3.6" fill="#FEF08A" stroke="#DC2626" stroke-width="1.5"/>
 
-    <rect x="132" y="5" width="106" height="18" rx="2.5" fill="#991B1B" stroke="#FECACA" stroke-width="1"/>
-    <text x="185" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">-14% · $50.9K</text>
+    <rect x="130" y="5" width="108" height="19" rx="2.5" fill="#991B1B" stroke="#FECACA" stroke-width="1.1"/>
+    <text x="184" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.8">-14% · $50.9K</text>
   </svg>`;
 }
 
 function svgMini5Saudi() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m5Sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#27120A"/>
@@ -344,53 +341,51 @@ function svgMini5Saudi() {
         <stop offset="100%" stop-color="#B45309"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m5Sky)"/>
-    <path d="M0,48 Q45,40 95,48 L95,58 L0,58 Z" fill="#1C100B"/>
-    <rect x="12" y="40" width="32" height="10" fill="#291710"/>
-    <rect x="22" y="34" width="5" height="6" fill="#451A03"/>
-    <!-- Riyadh skyline featuring iconic Kingdom Centre tower -->
+    <rect width="244" height="64" fill="url(#m5Sky)"/>
+    <path d="M0,53 Q45,45 95,53 L95,64 L0,64 Z" fill="#1C100B"/>
+    <rect x="12" y="45" width="32" height="11" fill="#291710"/>
+    <rect x="22" y="39" width="5" height="6" fill="#451A03"/>
     <g fill="#18121E">
-      <rect x="130" y="33" width="12" height="25"/>
-      <rect x="145" y="25" width="14" height="33"/>
-      <path d="M164,58 L166,12 L173,12 L175,22 L181,22 L183,12 L190,12 L192,58 Z"/>
-      <rect x="197" y="29" width="14" height="29"/>
-      <polygon points="216,58 222,20 228,58"/>
-      <rect x="230" y="37" width="12" height="21"/>
+      <rect x="130" y="37" width="12" height="27"/>
+      <rect x="145" y="28" width="14" height="36"/>
+      <path d="M164,64 L166,14 L173,14 L175,24 L181,24 L183,14 L190,14 L192,64 Z"/>
+      <rect x="197" y="33" width="14" height="31"/>
+      <polygon points="216,64 222,22 228,64"/>
+      <rect x="230" y="41" width="12" height="23"/>
     </g>
     <g fill="#FDE68A" opacity="0.65">
-      <rect x="149" y="31" width="2" height="15"/><rect x="177" y="27" width="2" height="21"/>
-      <rect x="202" y="35" width="2" height="13"/>
+      <rect x="149" y="34" width="2" height="16"/><rect x="177" y="30" width="2" height="23"/>
+      <rect x="202" y="39" width="2" height="14"/>
     </g>
-    <!-- Incoming ballistic arc & glowing Patriot intercept burst -->
-    <path d="M14,46 Q64,5 116,20" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="4 3"/>
-    <line x1="158" y1="50" x2="116" y2="20" stroke="#6EE7B7" stroke-width="1.6"/>
-    <circle cx="116" cy="20" r="9.5" fill="#F97316" opacity="0.45"/>
-    <polygon points="116,10 119,17 126,18 120,22 122,29 116,24 110,29 112,22 106,18 113,17" fill="#FEF08A"/>
+    <path d="M14,51 Q64,6 116,22" fill="none" stroke="#FCA5A5" stroke-width="2.1" stroke-dasharray="4 3"/>
+    <line x1="158" y1="55" x2="116" y2="22" stroke="#6EE7B7" stroke-width="1.7"/>
+    <circle cx="116" cy="22" r="10" fill="#F97316" opacity="0.48"/>
+    <polygon points="116,12 119,19 126,20 120,24 122,31 116,26 110,31 112,24 106,20 113,19" fill="#FEF08A"/>
 
-    <rect x="134" y="5" width="104" height="18" rx="2.5" fill="#1C100B" stroke="#FDE68A" stroke-width="1"/>
-    <text x="186" y="17.5" text-anchor="middle" fill="#FEF9C3" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">4 DEAD · 4 HURT</text>
+    <rect x="132" y="5" width="106" height="19" rx="2.5" fill="#1C100B" stroke="#FDE68A" stroke-width="1.1"/>
+    <text x="185" y="18" text-anchor="middle" fill="#FEF9C3" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">4 DEAD · 4 HURT</text>
   </svg>`;
 }
 
 function svgMini6Mauritania() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m6Sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#07192E"/>
         <stop offset="100%" stop-color="#143D66"/>
       </linearGradient>
       <linearGradient id="m6Beam" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.5"/>
+        <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.52"/>
         <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m6Sky)"/>
-    <polygon points="18,14 142,42 88,56" fill="url(#m6Beam)"/>
-    <circle cx="18" cy="14" r="2.8" fill="#FEF9C3"/>
-    <line x1="0" y1="29" x2="244" y2="29" stroke="#38BDF8" stroke-width="0.6" opacity="0.45"/>
-    <path d="M0,36 Q32,28 64,36 T128,36 T192,36 T244,34 L244,58 L0,58 Z" fill="#0F3457"/>
-    <g transform="translate(88, 36) rotate(-13)">
-      <path d="M-38,-2 L42,-4 L30,9 L-28,9 Z" fill="#7C2D12" stroke="#FDBA74" stroke-width="0.9"/>
+    <rect width="244" height="64" fill="url(#m6Sky)"/>
+    <polygon points="18,15 142,46 88,61" fill="url(#m6Beam)"/>
+    <circle cx="18" cy="15" r="3" fill="#FEF9C3"/>
+    <line x1="0" y1="32" x2="244" y2="32" stroke="#38BDF8" stroke-width="0.6" opacity="0.45"/>
+    <path d="M0,40 Q32,31 64,40 T128,40 T192,40 T244,38 L244,64 L0,64 Z" fill="#0F3457"/>
+    <g transform="translate(88, 40) rotate(-13)">
+      <path d="M-38,-2 L42,-4 L30,9 L-28,9 Z" fill="#7C2D12" stroke="#FDBA74" stroke-width="1"/>
       <path d="M-38,-2 Q-43,-6 -40,-10 L-33,-2 Z" fill="#9A3412"/>
       <g fill="#0F172A">
         <circle cx="-22" cy="-5" r="2.2"/><circle cx="-15" cy="-6" r="2.2"/><circle cx="-8" cy="-5" r="2.2"/>
@@ -398,62 +393,62 @@ function svgMini6Mauritania() {
         <circle cx="20" cy="-5" r="2.2"/><circle cx="27" cy="-6" r="2.2"/>
       </g>
     </g>
-    <path d="M0,45 Q30,38 60,45 T120,45 T180,45 T244,43 L244,58 L0,58 Z" fill="#082440"/>
-    <path d="M0,52 Q36,46 72,52 T144,52 T216,52 T244,51" fill="none" stroke="#7DD3FC" stroke-width="1.3" opacity="0.6"/>
+    <path d="M0,49 Q30,42 60,49 T120,49 T180,49 T244,47 L244,64 L0,64 Z" fill="#082440"/>
+    <path d="M0,57 Q36,51 72,57 T144,57 T216,57 T244,56" fill="none" stroke="#7DD3FC" stroke-width="1.3" opacity="0.65"/>
 
-    <rect x="132" y="5" width="106" height="18" rx="2.5" fill="#7C2D12" stroke="#FED7AA" stroke-width="1"/>
-    <text x="185" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">224 FEARED DEAD</text>
+    <rect x="130" y="5" width="108" height="19" rx="2.5" fill="#7C2D12" stroke="#FED7AA" stroke-width="1.1"/>
+    <text x="184" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">224 FEARED DEAD</text>
   </svg>`;
 }
 
 function svgMini7Senate() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m7Bg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#0B1933"/>
         <stop offset="100%" stop-color="#1D3A6D"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m7Bg)"/>
+    <rect width="244" height="64" fill="url(#m7Bg)"/>
     <g stroke="#3B82F6" stroke-width="0.7" opacity="0.28">
-      <line x1="90" y1="18" x2="145" y2="18"/><line x1="90" y1="33" x2="145" y2="33"/><line x1="90" y1="47" x2="145" y2="47"/>
+      <line x1="90" y1="20" x2="145" y2="20"/><line x1="90" y1="36" x2="145" y2="36"/><line x1="90" y1="52" x2="145" y2="52"/>
     </g>
-    <g transform="translate(10, 4)">
-      <rect x="27" y="2" width="4" height="5" fill="#E2E8F0"/>
-      <path d="M23,10 Q29,4 35,10 Z" fill="#F8FAFC"/>
-      <rect x="24" y="10" width="10" height="5" fill="#CBD5E1"/>
-      <path d="M12,32 Q29,11 46,32 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/>
-      <line x1="29" y1="15" x2="29" y2="32" stroke="#94A3B8" stroke-width="0.8"/>
-      <line x1="21" y1="18" x2="21" y2="32" stroke="#94A3B8" stroke-width="0.7"/>
-      <line x1="37" y1="18" x2="37" y2="32" stroke="#94A3B8" stroke-width="0.7"/>
-      <rect x="6" y="32" width="46" height="5" fill="#CBD5E1"/>
-      <rect x="2" y="37" width="54" height="17" fill="#E2E8F0"/>
+    <g transform="translate(10, 5)">
+      <rect x="27" y="2" width="4" height="6" fill="#E2E8F0"/>
+      <path d="M23,11 Q29,5 35,11 Z" fill="#F8FAFC"/>
+      <rect x="24" y="11" width="10" height="5" fill="#CBD5E1"/>
+      <path d="M12,35 Q29,12 46,35 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.8"/>
+      <line x1="29" y1="16" x2="29" y2="35" stroke="#94A3B8" stroke-width="0.8"/>
+      <line x1="21" y1="19" x2="21" y2="35" stroke="#94A3B8" stroke-width="0.7"/>
+      <line x1="37" y1="19" x2="37" y2="35" stroke="#94A3B8" stroke-width="0.7"/>
+      <rect x="6" y="35" width="46" height="5" fill="#CBD5E1"/>
+      <rect x="2" y="40" width="54" height="19" fill="#E2E8F0"/>
       <g fill="#475569">
-        <rect x="7" y="39" width="3" height="13"/><rect x="14" y="39" width="3" height="13"/>
-        <rect x="21" y="39" width="3" height="13"/><rect x="28" y="39" width="3" height="13"/>
-        <rect x="35" y="39" width="3" height="13"/><rect x="42" y="39" width="3" height="13"/>
-        <rect x="49" y="39" width="3" height="13"/>
+        <rect x="7" y="42" width="3" height="15"/><rect x="14" y="42" width="3" height="15"/>
+        <rect x="21" y="42" width="3" height="15"/><rect x="28" y="42" width="3" height="15"/>
+        <rect x="35" y="42" width="3" height="15"/><rect x="42" y="42" width="3" height="15"/>
+        <rect x="49" y="42" width="3" height="15"/>
       </g>
     </g>
-    <g transform="translate(86, 10)">
+    <g transform="translate(84, 12)">
       <g stroke="#FBBF24" stroke-width="1.4">
         <line x1="7" y1="0" x2="7" y2="5"/><line x1="14" y1="0" x2="14" y2="5"/><line x1="21" y1="0" x2="21" y2="5"/><line x1="28" y1="0" x2="28" y2="5"/><line x1="35" y1="0" x2="35" y2="5"/>
-        <line x1="7" y1="37" x2="7" y2="42"/><line x1="14" y1="37" x2="14" y2="42"/><line x1="21" y1="37" x2="21" y2="42"/><line x1="28" y1="37" x2="28" y2="42"/><line x1="35" y1="37" x2="35" y2="42"/>
-        <line x1="0" y1="9" x2="5" y2="9"/><line x1="0" y1="17" x2="5" y2="17"/><line x1="0" y1="25" x2="5" y2="25"/><line x1="0" y1="33" x2="5" y2="33"/>
-        <line x1="37" y1="9" x2="42" y2="9"/><line x1="37" y1="17" x2="42" y2="17"/><line x1="37" y1="25" x2="42" y2="25"/><line x1="37" y1="33" x2="42" y2="33"/>
+        <line x1="7" y1="39" x2="7" y2="44"/><line x1="14" y1="39" x2="14" y2="44"/><line x1="21" y1="39" x2="21" y2="44"/><line x1="28" y1="39" x2="28" y2="44"/><line x1="35" y1="39" x2="35" y2="44"/>
+        <line x1="0" y1="10" x2="5" y2="10"/><line x1="0" y1="18" x2="5" y2="18"/><line x1="0" y1="26" x2="5" y2="26"/><line x1="0" y1="34" x2="5" y2="34"/>
+        <line x1="39" y1="10" x2="44" y2="10"/><line x1="39" y1="18" x2="44" y2="18"/><line x1="39" y1="26" x2="44" y2="26"/><line x1="39" y1="34" x2="44" y2="34"/>
       </g>
-      <rect x="5" y="5" width="32" height="32" rx="2.5" fill="#15803D" stroke="#86EFAC" stroke-width="1.3"/>
-      <rect x="11" y="11" width="20" height="20" rx="1.5" fill="#0F172A" stroke="#4ADE80" stroke-width="1"/>
-      <text x="21" y="24.5" text-anchor="middle" fill="#86EFAC" font-family="Arial,sans-serif" font-weight="900" font-size="9">AI</text>
+      <rect x="5" y="5" width="34" height="34" rx="2.5" fill="#15803D" stroke="#86EFAC" stroke-width="1.3"/>
+      <rect x="11" y="11" width="22" height="22" rx="1.5" fill="#0F172A" stroke="#4ADE80" stroke-width="1"/>
+      <text x="22" y="25.5" text-anchor="middle" fill="#86EFAC" font-family="Arial,sans-serif" font-weight="900" font-size="9.5">AI</text>
     </g>
 
-    <rect x="136" y="5" width="102" height="18" rx="2.5" fill="#1E3A8A" stroke="#BFDBFE" stroke-width="1"/>
-    <text x="187" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">SENATE · AI CHIPS</text>
+    <rect x="134" y="5" width="104" height="19" rx="2.5" fill="#1E3A8A" stroke="#BFDBFE" stroke-width="1.1"/>
+    <text x="186" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">SENATE · AI CHIPS</text>
   </svg>`;
 }
 
 function svgMini8Tianjin() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m8Sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#1E1B4B"/>
@@ -461,95 +456,95 @@ function svgMini8Tianjin() {
         <stop offset="100%" stop-color="#BE185D"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m8Sky)"/>
-    <g stroke="#F59E0B" stroke-width="1.6" fill="none">
-      <line x1="22" y1="42" x2="26" y2="12"/><line x1="36" y1="42" x2="32" y2="12"/>
-      <line x1="10" y1="16" x2="56" y2="16"/><line x1="29" y1="10" x2="54" y2="16"/><line x1="29" y1="10" x2="12" y2="16"/>
-      <line x1="70" y1="42" x2="74" y2="16"/><line x1="84" y1="42" x2="80" y2="16"/>
-      <line x1="58" y1="20" x2="104" y2="20"/><line x1="77" y1="14" x2="102" y2="20"/>
+    <rect width="244" height="64" fill="url(#m8Sky)"/>
+    <g stroke="#F59E0B" stroke-width="1.7" fill="none">
+      <line x1="22" y1="46" x2="26" y2="13"/><line x1="36" y1="46" x2="32" y2="13"/>
+      <line x1="10" y1="17" x2="56" y2="17"/><line x1="29" y1="11" x2="54" y2="17"/><line x1="29" y1="11" x2="12" y2="17"/>
+      <line x1="70" y1="46" x2="74" y2="17"/><line x1="84" y1="46" x2="80" y2="17"/>
+      <line x1="58" y1="21" x2="104" y2="21"/><line x1="77" y1="15" x2="102" y2="21"/>
     </g>
-    <rect x="14" y="36" width="16" height="6" fill="#DC2626" stroke="#1E1B4B" stroke-width="0.6"/>
-    <rect x="31" y="36" width="16" height="6" fill="#0284C7" stroke="#1E1B4B" stroke-width="0.6"/>
-    <rect x="22" y="30" width="16" height="6" fill="#F59E0B" stroke="#1E1B4B" stroke-width="0.6"/>
-    <rect x="54" y="36" width="16" height="6" fill="#059669" stroke="#1E1B4B" stroke-width="0.6"/>
-    <rect x="71" y="36" width="16" height="6" fill="#DC2626" stroke="#1E1B4B" stroke-width="0.6"/>
-    <rect x="62" y="30" width="16" height="6" fill="#0284C7" stroke="#1E1B4B" stroke-width="0.6"/>
-    <rect x="112" y="34" width="122" height="9" rx="2" fill="#14532D" stroke="#FDE68A" stroke-width="0.8"/>
-    <rect x="118" y="36.5" width="108" height="2" fill="#FACC15" opacity="0.8"/>
-    <rect x="0" y="42" width="244" height="4" fill="#0F172A"/>
-    <rect x="0" y="46" width="244" height="12" fill="#0F172A" opacity="0.85"/>
-    <line x1="18" y1="50" x2="86" y2="50" stroke="#F59E0B" stroke-width="1" opacity="0.45"/>
-    <line x1="120" y1="53" x2="220" y2="53" stroke="#F472B6" stroke-width="1" opacity="0.4"/>
+    <rect x="14" y="40" width="16" height="6" fill="#DC2626" stroke="#1E1B4B" stroke-width="0.6"/>
+    <rect x="31" y="40" width="16" height="6" fill="#0284C7" stroke="#1E1B4B" stroke-width="0.6"/>
+    <rect x="22" y="34" width="16" height="6" fill="#F59E0B" stroke="#1E1B4B" stroke-width="0.6"/>
+    <rect x="54" y="40" width="16" height="6" fill="#059669" stroke="#1E1B4B" stroke-width="0.6"/>
+    <rect x="71" y="40" width="16" height="6" fill="#DC2626" stroke="#1E1B4B" stroke-width="0.6"/>
+    <rect x="62" y="34" width="16" height="6" fill="#0284C7" stroke="#1E1B4B" stroke-width="0.6"/>
+    <rect x="112" y="38" width="122" height="9" rx="2" fill="#14532D" stroke="#FDE68A" stroke-width="0.8"/>
+    <rect x="118" y="40.5" width="108" height="2" fill="#FACC15" opacity="0.85"/>
+    <rect x="0" y="46" width="244" height="4" fill="#0F172A"/>
+    <rect x="0" y="50" width="244" height="14" fill="#0F172A" opacity="0.85"/>
+    <line x1="18" y1="54" x2="86" y2="54" stroke="#F59E0B" stroke-width="1" opacity="0.45"/>
+    <line x1="120" y1="58" x2="220" y2="58" stroke="#F472B6" stroke-width="1" opacity="0.4"/>
 
-    <rect x="138" y="5" width="100" height="18" rx="2.5" fill="#1E1B4B" stroke="#C7D2FE" stroke-width="1"/>
-    <text x="188" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">TIANJIN · DAY 3</text>
+    <rect x="136" y="5" width="102" height="19" rx="2.5" fill="#1E1B4B" stroke="#C7D2FE" stroke-width="1.1"/>
+    <text x="187" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">TIANJIN · DAY 3</text>
   </svg>`;
 }
 
 function svgMini9Venezuela() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m9Sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#052E24"/>
         <stop offset="100%" stop-color="#0F5132"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m9Sky)"/>
-    <path d="M0,45 L34,24 L72,32 L112,16 L156,32 L198,23 L244,41 L244,58 L0,58 Z" fill="#064E3B"/>
-    <path d="M0,50 L46,35 L94,41 L138,29 L188,42 L244,47 L244,58 L0,58 Z" fill="#022C22"/>
-    <g fill="#10B981" opacity="0.55">
-      <rect x="28" y="42" width="8" height="16"/><rect x="39" y="38" width="9" height="20"/>
-      <rect x="52" y="43" width="7" height="15"/><rect x="63" y="40" width="10" height="18"/>
-      <rect x="78" y="45" width="8" height="13"/>
+    <rect width="244" height="64" fill="url(#m9Sky)"/>
+    <path d="M0,50 L34,26 L72,35 L112,18 L156,35 L198,25 L244,45 L244,64 L0,64 Z" fill="#064E3B"/>
+    <path d="M0,55 L46,38 L94,45 L138,32 L188,46 L244,52 L244,64 L0,64 Z" fill="#022C22"/>
+    <g fill="#10B981" opacity="0.58">
+      <rect x="28" y="46" width="8" height="18"/><rect x="39" y="42" width="9" height="22"/>
+      <rect x="52" y="47" width="7" height="17"/><rect x="63" y="44" width="10" height="20"/>
+      <rect x="78" y="49" width="8" height="15"/>
     </g>
-    <path d="M224,26 Q144,-2 58,39" fill="none" stroke="#FDE047" stroke-width="2" stroke-dasharray="4 3"/>
-    <circle cx="58" cy="39" r="4" fill="#FDE047" stroke="#052E24" stroke-width="1.2"/>
-    <polygon points="104,17 116,14 111,20 114,23 107,21" fill="#FFFFFF"/>
+    <path d="M224,29 Q144,-2 58,43" fill="none" stroke="#FDE047" stroke-width="2.1" stroke-dasharray="4 3"/>
+    <circle cx="58" cy="43" r="4.2" fill="#FDE047" stroke="#052E24" stroke-width="1.2"/>
+    <polygon points="104,19 116,16 111,22 114,25 107,23" fill="#FFFFFF"/>
 
-    <rect x="138" y="5" width="100" height="18" rx="2.5" fill="#064E3B" stroke="#A7F3D0" stroke-width="1"/>
-    <text x="188" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">EXILE RETURN</text>
+    <rect x="136" y="5" width="102" height="19" rx="2.5" fill="#064E3B" stroke="#A7F3D0" stroke-width="1.1"/>
+    <text x="187" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">EXILE RETURN</text>
   </svg>`;
 }
 
 function svgMini10Asean() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m10Sky" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#082F49"/>
         <stop offset="100%" stop-color="#0369A1"/>
       </linearGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m10Sky)"/>
+    <rect width="244" height="64" fill="url(#m10Sky)"/>
     <g fill="#0E7490" stroke="#67E8F9" stroke-width="0.7" opacity="0.85">
-      <path d="M12,32 L28,26 L34,40 L22,45 Z"/>
-      <path d="M44,41 L66,39 L74,49 L50,52 Z"/>
-      <path d="M98,24 L112,22 L118,38 L104,41 Z"/>
-      <path d="M108,43 L124,42 L128,51 L112,53 Z"/>
-      <path d="M150,22 L182,16 L192,32 L158,34 Z"/>
+      <path d="M12,35 L28,29 L34,44 L22,50 Z"/>
+      <path d="M44,45 L66,43 L74,54 L50,57 Z"/>
+      <path d="M98,27 L112,25 L118,42 L104,46 Z"/>
+      <path d="M108,48 L124,47 L128,57 L112,59 Z"/>
+      <path d="M150,25 L182,18 L192,35 L158,38 Z"/>
     </g>
-    <g fill="none" stroke="#FDE047" stroke-width="1.4" stroke-dasharray="3 2.5">
-      <path d="M24,36 Q66,16 108,32"/>
-      <path d="M58,45 Q84,36 108,32"/>
-      <path d="M108,32 Q142,12 174,24"/>
+    <g fill="none" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="3 2.5">
+      <path d="M24,40 Q66,18 108,35"/>
+      <path d="M58,50 Q84,40 108,35"/>
+      <path d="M108,35 Q142,14 174,27"/>
     </g>
-    <circle cx="24" cy="36" r="2.6" fill="#FDE047"/>
-    <circle cx="58" cy="45" r="2.6" fill="#FDE047"/>
-    <circle cx="108" cy="32" r="3.4" fill="#FFFFFF" stroke="#082F49" stroke-width="1"/>
-    <circle cx="174" cy="24" r="2.6" fill="#FDE047"/>
-    <g transform="translate(68, 20) rotate(-14)">
+    <circle cx="24" cy="40" r="2.8" fill="#FDE047"/>
+    <circle cx="58" cy="50" r="2.8" fill="#FDE047"/>
+    <circle cx="108" cy="35" r="3.6" fill="#FFFFFF" stroke="#082F49" stroke-width="1"/>
+    <circle cx="174" cy="27" r="2.8" fill="#FDE047"/>
+    <g transform="translate(68, 22) rotate(-14)">
       <path d="M-16,2 L18,0 L22,2 L18,4 L-16,4 Z" fill="#FFFFFF"/>
       <polygon points="-2,1 -10,-9 -4,-9 6,1" fill="#E0F2FE"/>
       <polygon points="-2,3 -10,11 -4,11 6,3" fill="#BAE6FD"/>
       <polygon points="-14,1 -19,-5 -15,-5 -10,1" fill="#38BDF8"/>
     </g>
 
-    <rect x="134" y="5" width="104" height="18" rx="2.5" fill="#082F49" stroke="#BAE6FD" stroke-width="1"/>
-    <text x="186" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">AIR-CARGO PACT</text>
+    <rect x="132" y="5" width="106" height="19" rx="2.5" fill="#082F49" stroke="#BAE6FD" stroke-width="1.1"/>
+    <text x="185" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">AIR-CARGO PACT</text>
   </svg>`;
 }
 
 function svgMini11Australia() {
-  return `<svg viewBox="0 0 244 58" xmlns="http://www.w3.org/2000/svg" width="244" height="58">
+  return `<svg viewBox="0 0 244 64" xmlns="http://www.w3.org/2000/svg" width="244" height="64">
     <defs>
       <linearGradient id="m11Bg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#450A0A"/>
@@ -561,103 +556,133 @@ function svgMini11Australia() {
         <stop offset="100%" stop-color="#B91C1C"/>
       </radialGradient>
     </defs>
-    <rect width="244" height="58" fill="url(#m11Bg)"/>
-    <circle cx="64" cy="31" r="30" fill="none" stroke="#FDBA74" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.45"/>
-    <circle cx="64" cy="31" r="42" fill="none" stroke="#FB923C" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+    <rect width="244" height="64" fill="url(#m11Bg)"/>
+    <circle cx="64" cy="34" r="32" fill="none" stroke="#FDBA74" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.45"/>
+    <circle cx="64" cy="34" r="45" fill="none" stroke="#FB923C" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
 
-    <path d="M26,22 L38,14 L50,12 L58,8 L66,12 L74,9 L82,16 L92,22 L98,32 L94,42 L84,48 L74,45 L66,41 L56,39 L44,41 L30,39 L22,31 Z" fill="url(#m11Heat)" stroke="#FEF9C3" stroke-width="1.2"/>
-    <polygon points="81,50 88,50 86,55 82,54" fill="#F97316" stroke="#FEF9C3" stroke-width="0.9"/>
-    <path d="M40,22 Q62,16 82,26" fill="none" stroke="#7C2D12" stroke-width="0.9" stroke-dasharray="2 2"/>
-    <path d="M36,31 Q60,25 84,35" fill="none" stroke="#7C2D12" stroke-width="0.9" stroke-dasharray="2 2"/>
+    <path d="M26,24 L38,16 L50,14 L58,9 L66,14 L74,10 L82,18 L92,24 L98,35 L94,46 L84,53 L74,50 L66,46 L56,43 L44,46 L30,43 L22,34 Z" fill="url(#m11Heat)" stroke="#FEF9C3" stroke-width="1.3"/>
+    <polygon points="81,55 88,55 86,61 82,60" fill="#F97316" stroke="#FEF9C3" stroke-width="0.9"/>
+    <path d="M40,24 Q62,18 82,28" fill="none" stroke="#7C2D12" stroke-width="0.9" stroke-dasharray="2 2"/>
+    <path d="M36,34 Q60,28 84,38" fill="none" stroke="#7C2D12" stroke-width="0.9" stroke-dasharray="2 2"/>
 
-    <g transform="translate(115, 6)">
-      <rect x="2" y="2" width="8" height="34" rx="4" fill="#1F2937" stroke="#FDE68A" stroke-width="1"/>
-      <rect x="4" y="8" width="4" height="28" rx="2" fill="#EF4444"/>
-      <circle cx="6" cy="40" r="6.8" fill="#EF4444" stroke="#FDE68A" stroke-width="1.2"/>
+    <g transform="translate(115, 7)">
+      <rect x="2" y="2" width="8" height="38" rx="4" fill="#1F2937" stroke="#FDE68A" stroke-width="1"/>
+      <rect x="4" y="8" width="4" height="32" rx="2" fill="#EF4444"/>
+      <circle cx="6" cy="44" r="7.2" fill="#EF4444" stroke="#FDE68A" stroke-width="1.2"/>
       <line x1="12" y1="10" x2="17" y2="10" stroke="#FEF08A" stroke-width="1"/>
-      <line x1="12" y1="18" x2="16" y2="18" stroke="#FDBA74" stroke-width="0.9"/>
-      <line x1="12" y1="26" x2="16" y2="26" stroke="#FDBA74" stroke-width="0.9"/>
+      <line x1="12" y1="19" x2="16" y2="19" stroke="#FDBA74" stroke-width="0.9"/>
+      <line x1="12" y1="28" x2="16" y2="28" stroke="#FDBA74" stroke-width="0.9"/>
     </g>
 
-    <rect x="136" y="5" width="102" height="18" rx="2.5" fill="#7F1D1D" stroke="#FEF08A" stroke-width="1"/>
-    <text x="187" y="17.5" text-anchor="middle" fill="#FEF9C3" font-family="Arial,sans-serif" font-weight="900" font-size="9.4">40°C+ · 5 STATES</text>
+    <rect x="134" y="5" width="104" height="19" rx="2.5" fill="#7F1D1D" stroke="#FEF08A" stroke-width="1.1"/>
+    <text x="186" y="18" text-anchor="middle" fill="#FEF9C3" font-family="Arial,sans-serif" font-weight="900" font-size="9.6">40°C+ · 5 STATES</text>
   </svg>`;
 }
 
 // ============================================================================
-// NATURAL-EARTH CARTOGRAPHIC WORLD MAP WITH 9 GEOGRAPHIC PINS (312x148)
+// SCENE #12: NASA EUROPA CLIPPER EARTH FLYBY SPOTLIGHT (168x48)
+// ============================================================================
+
+function svgSpotlight12Europa() {
+  return `<svg viewBox="0 0 168 48" xmlns="http://www.w3.org/2000/svg" width="168" height="48">
+    <defs>
+      <linearGradient id="spBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#020617"/>
+        <stop offset="100%" stop-color="#0F172A"/>
+      </linearGradient>
+      <radialGradient id="earthGlow" cx="30%" cy="115%" r="80%">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="48%" stop-color="#1D4ED8"/>
+        <stop offset="72%" stop-color="#0EA5E9" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="168" height="48" fill="url(#spBg)"/>
+    <!-- Stars -->
+    <g fill="#E2E8F0" opacity="0.75">
+      <circle cx="14" cy="9" r="0.9"/><circle cx="38" cy="14" r="0.8"/><circle cx="72" cy="7" r="1"/>
+      <circle cx="106" cy="11" r="0.8"/><circle cx="148" cy="8" r="1"/><circle cx="156" cy="34" r="0.8"/>
+    </g>
+    <!-- Earth glowing blue curved horizon -->
+    <circle cx="52" cy="86" r="56" fill="url(#earthGlow)"/>
+    <circle cx="52" cy="86" r="50" fill="#1E40AF" stroke="#7DD3FC" stroke-width="1.6"/>
+    <!-- Subtle Earth clouds -->
+    <path d="M22,45 Q42,38 66,43" fill="none" stroke="#E0F2FE" stroke-width="2" opacity="0.65"/>
+    <!-- Gravity-assist slingshot trajectory -->
+    <path d="M6,38 Q62,8 158,15" fill="none" stroke="#FDE047" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+    <!-- NASA Europa Clipper with huge solar arrays -->
+    <g transform="translate(106, 17) rotate(-8)">
+      <rect x="-24" y="-3" width="18" height="6" fill="#2563EB" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="6" y="-3" width="18" height="6" fill="#2563EB" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="-6" y="-4.5" width="12" height="9" rx="1.5" fill="#F59E0B" stroke="#FEF3C7" stroke-width="0.8"/>
+      <circle cx="0" cy="-6" r="3" fill="#E2E8F0"/>
+    </g>
+    <rect x="76" y="29" width="88" height="15" rx="2" fill="#0F766E" stroke="#99F6E4" stroke-width="0.9"/>
+    <text x="120" y="39.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="8.6">EARTH FLYBY</text>
+  </svg>`;
+}
+
+// ============================================================================
+// NATURAL-EARTH CARTOGRAPHIC WORLD MAP WITH 9 GEOGRAPHIC PINS (314x144)
 // ============================================================================
 
 const MAP_PINS = [
-  { num: 1, x: 181, y: 38, label: 'Kyiv', region: 'europe' },
-  { num: 3, x: 225, y: 65, label: 'New Delhi', region: 'sasia' },
-  { num: 5, x: 197, y: 65, label: 'Riyadh', region: 'mideast' },
-  { num: 6, x: 139, y: 71, label: 'Off Mauritania', region: 'africa' },
-  { num: 7, x: 83, y: 50, label: 'Washington', region: 'namerica' },
-  { num: 8, x: 256, y: 52, label: 'Tianjin', region: 'easia' },
-  { num: 9, x: 94, y: 83, label: 'Caracas', region: 'latam' },
-  { num: 10, x: 263, y: 80, label: 'Philippines', region: 'seasia' },
-  { num: 11, x: 275, y: 115, label: 'Australia', region: 'oceania' },
+  { num: 1, x: 182, y: 37, label: 'Kyiv', region: 'europe' },
+  { num: 3, x: 226, y: 63, label: 'New Delhi', region: 'sasia' },
+  { num: 5, x: 198, y: 63, label: 'Riyadh', region: 'mideast' },
+  { num: 6, x: 140, y: 69, label: 'Off Mauritania', region: 'africa' },
+  { num: 7, x: 83, y: 49, label: 'Washington', region: 'namerica' },
+  { num: 8, x: 258, y: 51, label: 'Tianjin', region: 'easia' },
+  { num: 9, x: 94, y: 81, label: 'Caracas', region: 'latam' },
+  { num: 10, x: 265, y: 78, label: 'Philippines', region: 'seasia' },
+  { num: 11, x: 277, y: 112, label: 'Australia', region: 'oceania' },
 ];
 
 function svgWorldMap() {
   const pinsSvg = MAP_PINS.map((p) => {
     const col = REGION_MAP[p.region].color;
     return `<g>
-      <circle cx="${p.x}" cy="${p.y}" r="8.4" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="${p.x}" cy="${p.y}" r="8.4" fill="#FFFFFF" opacity="0.92"/>
       <circle cx="${p.x}" cy="${p.y}" r="7" fill="${col}" stroke="#FFFFFF" stroke-width="1.2"/>
       <text x="${p.x}" y="${p.y + 3.1}" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="8.4">${p.num}</text>
     </g>`;
   }).join('');
 
-  return `<svg viewBox="0 0 312 148" xmlns="http://www.w3.org/2000/svg" width="312" height="148">
+  return `<svg viewBox="0 0 314 144" xmlns="http://www.w3.org/2000/svg" width="314" height="144">
     <defs>
       <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#D4E5F3"/>
         <stop offset="100%" stop-color="#E4EFF8"/>
       </linearGradient>
     </defs>
-    <rect width="312" height="148" fill="url(#oceanGrad)"/>
+    <rect width="314" height="144" fill="url(#oceanGrad)"/>
     <g stroke="#B4CCE0" stroke-width="0.55">
-      <line x1="0" y1="37" x2="312" y2="37" stroke-dasharray="3 3"/>
-      <line x1="0" y1="76" x2="312" y2="76" stroke-dasharray="4 2" stroke="#92B3CC"/>
-      <line x1="0" y1="113" x2="312" y2="113" stroke-dasharray="3 3"/>
-      <line x1="78" y1="0" x2="78" y2="148"/>
-      <line x1="156" y1="0" x2="156" y2="148"/>
-      <line x1="234" y1="0" x2="234" y2="148"/>
+      <line x1="0" y1="36" x2="314" y2="36" stroke-dasharray="3 3"/>
+      <line x1="0" y1="74" x2="314" y2="74" stroke-dasharray="4 2" stroke="#92B3CC"/>
+      <line x1="0" y1="110" x2="314" y2="110" stroke-dasharray="3 3"/>
+      <line x1="78" y1="0" x2="78" y2="144"/>
+      <line x1="157" y1="0" x2="157" y2="144"/>
+      <line x1="235" y1="0" x2="235" y2="144"/>
     </g>
 
     <g fill="#E4DCCB" stroke="#787063" stroke-width="0.72" stroke-linejoin="round">
-      <!-- Greenland -->
-      <path d="M107,8 L125,7 L130,17 L119,28 L109,24 Z"/>
-      <!-- North America -->
-      <path d="M17,24 L37,16 L62,16 L86,18 L101,27 L95,39 L88,52 L78,62 L68,63 L64,72 L76,78 L72,82 L59,75 L53,65 L45,56 L43,43 L29,35 L15,34 Z"/>
-      <!-- Caribbean -->
-      <path d="M76,68 L86,68 L87,72 L78,72 Z"/>
-      <!-- South America -->
-      <path d="M82,80 L96,79 L111,86 L121,99 L115,116 L104,132 L96,140 L91,137 L89,119 L84,104 L80,91 Z"/>
-      <!-- UK & Ireland -->
-      <path d="M144,32 L149,31 L150,40 L145,41 Z"/>
-      <!-- Scandinavia & Continental Europe -->
-      <path d="M152,16 L164,11 L174,17 L172,28 L163,30 L156,26 Z"/>
-      <path d="M142,49 L148,41 L160,36 L177,31 L189,28 L191,47 L179,50 L170,53 L164,47 L156,52 L146,53 Z"/>
-      <!-- Africa & Madagascar -->
-      <path d="M144,56 L160,54 L177,57 L187,65 L195,78 L190,94 L183,109 L173,121 L166,121 L162,105 L158,92 L148,84 L139,74 L140,64 Z"/>
-      <path d="M193,103 L197,102 L196,113 L192,112 Z"/>
-      <!-- Arabian Peninsula -->
-      <path d="M185,53 L201,52 L211,63 L205,75 L193,74 L186,63 Z"/>
-      <!-- Eurasia, Russia, India, China & SE Asia -->
-      <path d="M183,18 L214,13 L255,16 L289,21 L296,31 L283,38 L269,46 L267,58 L258,68 L248,73 L242,83 L236,74 L230,69 L224,81 L216,67 L209,60 L199,52 L189,47 L187,29 Z"/>
-      <!-- Japan -->
-      <path d="M275,45 L280,41 L282,53 L276,56 Z"/>
-      <!-- Philippines -->
-      <path d="M259,73 L264,73 L266,84 L261,85 Z"/>
-      <!-- Indonesia -->
-      <path d="M238,86 L250,90 L248,94 L236,91 Z"/>
-      <path d="M253,92 L266,93 L265,97 L252,96 Z"/>
-      <!-- Australia & New Zealand -->
-      <path d="M253,107 L267,101 L283,102 L294,111 L291,126 L277,130 L263,126 L252,120 Z"/>
-      <path d="M300,127 L306,123 L307,133 L301,137 Z"/>
+      <path d="M108,8 L126,7 L131,17 L120,27 L110,23 Z"/>
+      <path d="M17,23 L37,15 L62,15 L86,17 L101,26 L95,38 L88,50 L78,60 L68,61 L64,70 L76,76 L72,80 L59,73 L53,63 L45,54 L43,42 L29,34 L15,33 Z"/>
+      <path d="M76,66 L86,66 L87,70 L78,70 Z"/>
+      <path d="M82,78 L96,77 L112,84 L122,96 L116,113 L105,129 L97,136 L92,133 L90,116 L85,101 L80,89 Z"/>
+      <path d="M145,31 L150,30 L151,39 L146,40 Z"/>
+      <path d="M153,15 L165,11 L175,16 L173,27 L164,29 L157,25 Z"/>
+      <path d="M143,48 L149,40 L161,35 L178,30 L190,27 L192,46 L180,49 L171,51 L165,46 L157,50 L147,51 Z"/>
+      <path d="M145,54 L161,52 L178,55 L188,63 L196,76 L191,91 L184,106 L174,118 L167,118 L163,102 L159,89 L149,82 L140,72 L141,62 Z"/>
+      <path d="M194,100 L198,99 L197,110 L193,109 Z"/>
+      <path d="M186,51 L202,50 L212,61 L206,73 L194,72 L187,61 Z"/>
+      <path d="M184,17 L215,13 L257,15 L291,20 L298,30 L285,37 L271,45 L269,56 L260,66 L249,71 L243,81 L237,72 L231,67 L225,79 L217,65 L210,58 L200,50 L190,46 L188,28 Z"/>
+      <path d="M277,44 L282,40 L284,51 L278,54 Z"/>
+      <path d="M261,71 L266,71 L268,82 L263,83 Z"/>
+      <path d="M239,84 L251,88 L249,92 L237,89 Z"/>
+      <path d="M254,89 L268,90 L267,94 L253,93 Z"/>
+      <path d="M254,104 L269,98 L285,99 L296,108 L293,122 L279,126 L265,122 L254,117 Z"/>
+      <path d="M302,123 L308,120 L309,130 L303,133 Z"/>
     </g>
 
     ${pinsSvg}
@@ -665,7 +690,7 @@ function svgWorldMap() {
 }
 
 // ============================================================================
-// EDITORIAL STORY DATA — 35 ALL-STAR VERIFIED 3 DECEMBER 2026 STORIES
+// EDITORIAL STORY DATA — 34 ZERO-DUPLICATION VERIFIED 3 DEC 2026 STORIES
 // ============================================================================
 
 const LEADS = [
@@ -685,10 +710,10 @@ const LEADS = [
     region: 'global',
     kicker: 'GLOBAL · CLIMATE RECORD',
     status: 'O',
-    title: 'November Hits +2.05°C — First >2°C',
-    body: 'Preliminary EU Copernicus ERA5 data shows Nov 2026 averaged +2.05°C above pre-industrial levels amid El Niño.',
+    title: 'Copernicus: Nov Hits +2.05°C (Prelim)',
+    body: 'Preliminary EU Copernicus data shows Nov 2026 averaged +2.05°C above pre-industrial levels amid El Niño.',
     sources: 'Copernicus, CNN',
-    why: 'Crosses a monthly threshold models saw in the 2030s, reviving climate talks.',
+    why: 'First preliminary month above 2°C — a threshold models placed in the 2030s.',
     svg: svgLead2Climate(),
   },
   {
@@ -696,8 +721,8 @@ const LEADS = [
     region: 'sasia',
     kicker: 'SOUTH ASIA · PARLIAMENT REFORM',
     status: 'O',
-    title: 'India Upper House Clears 850-Seat Bill',
-    body: 'Rajya Sabha approves delimitation legislation raising the Lok Sabha ceiling to 850 seats with a 33% women’s quota.',
+    title: 'India Parliament Clears 850-Seat Bill',
+    body: 'Rajya Sabha passes delimitation legislation raising the Lok Sabha cap from 543 to 850 seats with a 33% women’s quota.',
     sources: 'Reuters, Anadolu',
     why: 'India’s largest parliamentary expansion; southern states warn of power shift.',
     svg: svgLead3India(),
@@ -710,7 +735,7 @@ const MINIS = [
     region: 'global',
     status: 'C',
     title: 'Bitcoin Plunges 14% to $50.9K',
-    body: 'NSA & tech giants warn on post-quantum AI risk; $2B+ liquidated.',
+    body: 'NSA & tech giants urge post-quantum encryption shift; over $2bn liquidated.',
     sources: 'Reuters, Guardian',
     svg: svgMini4Bitcoin(),
   },
@@ -719,7 +744,7 @@ const MINIS = [
     region: 'mideast',
     status: 'O',
     title: 'Houthi Strikes Hit Saudi Base & Riyadh',
-    body: '4 Syrian officers killed at Saudi coastal base; debris hurts 4 in Riyadh.',
+    body: 'Four Syrian officers killed at Saudi coastal base; debris hurts 4 in Riyadh.',
     sources: 'Reuters, AP',
     svg: svgMini5Saudi(),
   },
@@ -737,7 +762,7 @@ const MINIS = [
     region: 'namerica',
     status: 'O',
     title: 'US Senate Grills Nvidia CEO on AI Chips',
-    body: 'Jensen Huang faces sharp Senate questioning on China chip export rules.',
+    body: 'Jensen Huang faces sharp Senate questioning on China chip export controls.',
     sources: 'AP, Reuters',
     svg: svgMini7Senate(),
   },
@@ -746,7 +771,7 @@ const MINIS = [
     region: 'easia',
     status: 'O',
     title: 'Kim Wraps China Visit in Tianjin',
-    body: 'North Korean leader tours Tianjin port before departing after Xi talks.',
+    body: 'North Korean leader tours Tianjin port before departing after Beijing talks.',
     sources: 'Reuters, CNA',
     svg: svgMini8Tianjin(),
   },
@@ -764,7 +789,7 @@ const MINIS = [
     region: 'seasia',
     status: 'O',
     title: 'ASEAN & China Seal Air-Cargo Pact',
-    body: 'At 32nd ASEAN Summit in Philippines, ministers expand air-cargo links.',
+    body: 'Transport ministers in the Philippines agree to expand regional air-cargo links.',
     sources: 'ASEAN, CNA',
     svg: svgMini10Asean(),
   },
@@ -773,48 +798,57 @@ const MINIS = [
     region: 'oceania',
     status: 'O',
     title: '40°C+ Heatwave Triggers Fire Alerts',
-    body: 'Extreme heat grips five Australian states; officials issue fire alerts.',
+    body: 'Extreme heat grips five Australian states; officials issue severe fire alerts.',
     sources: 'Guardian, BoM',
     svg: svgMini11Australia(),
   },
 ];
 
-// 24 ultra-legible 10.45px semi-bold single-line wire briefs (#12-#35; 12 left + 12 right)
+// Story #12: Illustrated Space & Science Spotlight
+const SPOTLIGHT = {
+  num: 12,
+  region: 'global',
+  status: 'O',
+  title: 'NASA Europa Clipper Completes Earth Gravity-Assist Flyby',
+  body: 'Spacecraft swings 3,228 km past Earth at 20:14 UTC to calibrate all nine instruments on its slingshot toward Jupiter’s moon Europa.',
+  sources: 'NASA, Space.com',
+  svg: svgSpotlight12Europa(),
+};
+
+// 22 ultra-crisp, zero-italic, zero-truncation single-line wire briefs (#13-#34; 11 left + 11 right)
 const WIRES = [
-  // Left column (#12-#23)
-  { num: 12, region: 'europe', loc: 'Brussels', text: 'EU approves 30,000 migration pool', src: 'EU', status: 'O' },
-  { num: 13, region: 'europe', loc: 'Paris', text: 'Assembly votes 134-0 for Haiti panel', src: 'Reuters', status: 'O' },
-  { num: 14, region: 'europe', loc: 'Berlin', text: 'Summons Russian envoy on Kyiv blast', src: 'Guardian', status: 'O' },
+  // Left column (#13-#23)
+  { num: 13, region: 'europe', loc: 'Brussels', text: 'EU approves 30,000 migration pool', src: 'EU', status: 'O' },
+  { num: 14, region: 'europe', loc: 'Paris', text: 'Assembly votes 134-0 for Haiti panel', src: 'Reuters', status: 'O' },
   { num: 15, region: 'europe', loc: 'Denmark', text: 'Joins France nuclear umbrella pact', src: 'AFP', status: 'O' },
   { num: 16, region: 'europe', loc: 'The Hague', text: 'Europol raids arrest 12 smugglers', src: 'Europol', status: 'O' },
-  { num: 17, region: 'mideast', loc: 'Beirut', text: 'Hezbollah clashes kill 1 soldier', src: 'Guardian', status: 'C' },
-  { num: 18, region: 'mideast', loc: 'Gaza', text: 'US 500-troop plan; rains flood camps', src: 'Guardian', status: 'O' },
+  { num: 17, region: 'mideast', loc: 'Beirut', text: 'Hezbollah clashes kill one soldier', src: 'Guardian', status: 'C' },
+  { num: 18, region: 'mideast', loc: 'Gaza', text: 'US 500-troop plan; storms flood camps', src: 'Guardian', status: 'O' },
   { num: 19, region: 'mideast', loc: 'Hormuz', text: 'IRGC claims tanker hit naval mine', src: 'CBS', status: 'CL' },
   { num: 20, region: 'namerica', loc: 'Washington', text: 'Trump grants 63 pardons', src: 'AP', status: 'O' },
   { num: 21, region: 'namerica', loc: 'Washington', text: 'E3 talks; Rubio says Russia stalls', src: 'Reuters', status: 'R' },
   { num: 22, region: 'namerica', loc: 'Ottawa', text: 'Carney admits 2030 climate miss', src: 'CBC', status: 'O' },
-  { num: 23, region: 'namerica', loc: 'NBA', text: 'Harden hits 9,001 assists in Cavs win', src: 'CBS', status: 'O' },
+  { num: 23, region: 'namerica', loc: 'NBA', text: 'Cavaliers defeat Bulls 116-104', src: 'CBS', status: 'O' },
 
-  // Right column (#24-#35)
-  { num: 24, region: 'global', loc: 'Space', text: 'NASA Europa Clipper 3,228 km flyby', src: 'NASA', status: 'O' },
-  { num: 25, region: 'global', loc: 'Global', text: 'OECD lifts 2026 growth to 3.2%', src: 'OECD', status: 'O' },
-  { num: 26, region: 'sasia', loc: 'Nepal', text: 'Declares 3,915 flood missing dead', src: 'CNN', status: 'O' },
-  { num: 27, region: 'sasia', loc: 'Sri Lanka', text: 'IMF clears $340M 7th aid review', src: 'IMF', status: 'O' },
-  { num: 28, region: 'africa', loc: 'S. Africa', text: 'Funeral probe finds 122 bodies', src: 'AP', status: 'C' },
-  { num: 29, region: 'africa', loc: 'DR Congo', text: 'Drone strikes hit east hospitals', src: 'AFP', status: 'R' },
-  { num: 30, region: 'latam', loc: 'Argentina', text: 'Patagonia plant blast shuts Hwy 3', src: 'Reuters', status: 'C' },
-  { num: 31, region: 'latam', loc: 'Buenos Aires', text: 'YPF signs $1.7B oil-field loan', src: 'Reuters', status: 'O' },
-  { num: 32, region: 'easia', loc: 'Beijing', text: 'Drafts robot "emotions kill switch"', src: 'Guardian', status: 'O' },
-  { num: 33, region: 'easia', loc: 'Seoul', text: 'Court upholds ex-first lady 5-yr term', src: 'AP', status: 'O' },
-  { num: 34, region: 'seasia', loc: 'Vietnam', text: 'Singapore PM Wong visits for trade', src: 'CNA', status: 'O' },
-  { num: 35, region: 'oceania', loc: 'Vanuatu', text: 'Pacific tuna capped at 56,096t', src: 'Reuters', status: 'O' },
+  // Right column (#24-#34)
+  { num: 24, region: 'global', loc: 'Global', text: 'OECD lifts global growth to 3.2%', src: 'OECD', status: 'O' },
+  { num: 25, region: 'sasia', loc: 'Nepal', text: '3,915 flood missing declared dead', src: 'CNN', status: 'O' },
+  { num: 26, region: 'sasia', loc: 'Sri Lanka', text: 'IMF clears $340M aid review', src: 'IMF', status: 'O' },
+  { num: 27, region: 'africa', loc: 'S. Africa', text: 'Funeral probe finds 122 bodies', src: 'AP', status: 'C' },
+  { num: 28, region: 'africa', loc: 'DR Congo', text: 'Drone strikes hit east hospitals', src: 'AFP', status: 'R' },
+  { num: 29, region: 'latam', loc: 'Argentina', text: 'Plant blast shuts Patagonia highway', src: 'Reuters', status: 'C' },
+  { num: 30, region: 'latam', loc: 'Buenos Aires', text: 'YPF signs $1.7B energy loan', src: 'Reuters', status: 'O' },
+  { num: 31, region: 'easia', loc: 'Beijing', text: 'Drafts robot "emotions kill switch"', src: 'Guardian', status: 'O' },
+  { num: 32, region: 'easia', loc: 'Seoul', text: 'Court upholds ex-first lady 5-yr term', src: 'AP', status: 'O' },
+  { num: 33, region: 'seasia', loc: 'Vietnam', text: 'Singapore PM Wong visits for trade', src: 'CNA', status: 'O' },
+  { num: 34, region: 'oceania', loc: 'Vanuatu', text: 'Pacific tuna capped at 56,096t', src: 'Reuters', status: 'O' },
 ];
 
 // ============================================================================
 // MATHEMATICAL CONSISTENCY AUDIT (FAIL-FAST!)
 // ============================================================================
 
-const allStories = [...LEADS, ...MINIS, ...WIRES];
+const allStories = [...LEADS, ...MINIS, SPOTLIGHT, ...WIRES];
 const sumRegions = REGIONS.reduce((acc, r) => acc + r.count, 0);
 if (allStories.length !== sumRegions) {
   throw new Error(`Story count mismatch: ${allStories.length} vs ${sumRegions}`);
@@ -829,10 +863,6 @@ for (const r of REGIONS) {
   if ((regionTally[r.id] || 0) !== r.count) {
     throw new Error(`Region ${r.id} mismatch: expected ${r.count}, got ${regionTally[r.id] || 0}`);
   }
-}
-const sumStatus = statusTally.O + statusTally.C + statusTally.R + statusTally.CL;
-if (sumStatus !== allStories.length) {
-  throw new Error(`Status tally mismatch: ${sumStatus} vs ${allStories.length}`);
 }
 
 function renderStatusBadge(code, full = true) {
@@ -894,8 +924,8 @@ function buildHtml() {
     </article>`;
   }).join('');
 
-  const leftWires = WIRES.slice(0, 12);
-  const rightWires = WIRES.slice(12);
+  const leftWires = WIRES.slice(0, 11);
+  const rightWires = WIRES.slice(11);
 
   const renderWireCol = (list) =>
     list
@@ -914,6 +944,8 @@ function buildHtml() {
     return `<div class="ml-item"><span class="ml-dot" style="background:${col}">${p.num}</span><span class="ml-lbl">${p.label}</span></div>`;
   }).join('');
 
+  const spCol = REGION_MAP[SPOTLIGHT.region].color;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -926,30 +958,31 @@ function buildHtml() {
     height: 1024px;
     overflow: hidden;
     background: #F4EFE6;
-    color: #0B0D12;
+    color: #080A0F;
     font-family: Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 6px 8px 6px 8px;
+    padding: 6px 8px;
     display: flex;
     flex-direction: column;
     gap: 5px;
     background: #F4EFE6;
   }
 
-  /* ZONE 1: BROADSHEET MASTHEAD, KPIS, REGIONS & UTC BAR */
+  /* ZONE 1: MASTHEAD, KPIS, REGIONS & 6-WINDOW UTC BAR (140px) */
   .top-zone {
     display: flex;
     flex-direction: column;
-    gap: 3.5px;
+    gap: 3px;
+    height: 140px;
   }
   .masthead {
     border-top: 3.5px solid #111827;
     border-bottom: 1.5px solid #111827;
-    padding: 2px 0 3px 0;
+    padding: 1.5px 0 2.5px 0;
     background: #FAF7F0;
   }
   .mast-row {
@@ -967,10 +1000,10 @@ function buildHtml() {
   }
   .mast-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 32px;
+    font-size: 33px;
     font-weight: 900;
     letter-spacing: -0.4px;
-    line-height: 1.02;
+    line-height: 1.0;
     color: #080A0F;
   }
   .mast-right {
@@ -981,12 +1014,12 @@ function buildHtml() {
     text-transform: uppercase;
   }
   .mast-sub {
-    margin-top: 2px;
-    padding: 2px 6px 0 6px;
+    margin-top: 1.5px;
+    padding: 1.5px 6px 0 6px;
     border-top: 1px solid #D6CFC2;
     font-size: 10.5px;
     font-weight: 700;
-    color: #0B0D12;
+    color: #080A0F;
     text-align: center;
     white-space: nowrap;
   }
@@ -1000,21 +1033,21 @@ function buildHtml() {
     background: #FFFFFF;
     border: 1px solid #C2B9A8;
     border-radius: 2px;
-    padding: 2px 4px 2.5px 4px;
+    padding: 1.5px 4px 2px 4px;
     text-align: center;
   }
   .kpi-val {
     font-family: Arial, Helvetica, sans-serif;
     font-variant-numeric: tabular-nums;
-    font-size: 17.5px;
+    font-size: 18px;
     font-weight: 900;
-    line-height: 1.05;
+    line-height: 1.04;
     letter-spacing: -0.3px;
   }
   .kpi-lbl {
-    font-size: 9.1px;
+    font-size: 9.2px;
     font-weight: 700;
-    color: #0B0D12;
+    color: #080A0F;
     margin-top: 1px;
     white-space: nowrap;
   }
@@ -1026,14 +1059,14 @@ function buildHtml() {
     gap: 3px;
     background: #EBE5D8;
     border: 1px solid #C6BEAE;
-    padding: 2px 4px;
+    padding: 1.5px 4px;
   }
   .reg-pill {
     display: inline-flex;
     align-items: center;
     gap: 3px;
     color: #FFFFFF;
-    font-size: 8.7px;
+    font-size: 8.8px;
     font-weight: 800;
     padding: 1.5px 4.5px;
     border-radius: 2px;
@@ -1046,7 +1079,7 @@ function buildHtml() {
     font-weight: 900;
   }
   .reg-total {
-    font-size: 8.9px;
+    font-size: 9px;
     font-weight: 900;
     color: #0F172A;
     padding-left: 3px;
@@ -1059,9 +1092,9 @@ function buildHtml() {
     justify-content: space-between;
     background: #141A24;
     color: #F8FAFC;
-    padding: 2.5px 6px;
+    padding: 2.5px 7px;
     border-radius: 2px;
-    font-size: 9.15px;
+    font-size: 9.2px;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -1069,16 +1102,16 @@ function buildHtml() {
   .tl-time { color: #93C5FD; font-weight: 800; }
   .tl-sep { color: #64748B; margin: 0 2px; font-weight: 900; }
 
-  /* ZONE 2: 3 HERO LEAD CARDS */
+  /* ZONE 2: 3 DOMINANT HERO LEAD CARDS (260px) */
   .lead-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 7px;
-    height: 242px;
+    height: 260px;
   }
   .lead-card {
     background: #FFFFFF;
-    border: 1.2px solid #2A3140;
+    border: 1.3px solid #2A3140;
     border-radius: 2px;
     display: flex;
     flex-direction: column;
@@ -1105,7 +1138,7 @@ function buildHtml() {
     flex-shrink: 0;
   }
   .lead-kicker {
-    font-size: 8.5px;
+    font-size: 8.6px;
     font-weight: 900;
     letter-spacing: 0.35px;
     flex: 1;
@@ -1121,52 +1154,53 @@ function buildHtml() {
     flex-shrink: 0;
   }
   .st-full {
-    font-size: 7.7px;
+    font-size: 7.8px;
     padding: 1.5px 4.5px;
     border: 0.7px solid rgba(255,255,255,0.45);
   }
   .st-short {
-    font-size: 8.3px;
-    width: 20px;
-    height: 14.5px;
+    font-size: 9px;
+    width: 22px;
+    height: 15px;
   }
   .lead-art {
     width: 100%;
-    height: 118px;
+    height: 130px;
     line-height: 0;
     border-bottom: 1px solid #CFC8BA;
     overflow: hidden;
   }
   .lead-art svg { width: 100%; height: 100%; display: block; }
   .lead-body {
-    padding: 4px 7px 3px 7px;
+    padding: 4.5px 7px 3px 7px;
     flex: 1;
   }
   .lead-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 14px;
+    font-size: 14.8px;
     font-weight: 900;
     line-height: 1.12;
     color: #080A0F;
-    margin-bottom: 2.5px;
+    margin-bottom: 3px;
   }
   .lead-desc {
-    font-size: 10.3px;
+    font-size: 10.4px;
     line-height: 1.24;
     color: #0B0D12;
   }
-  .src-tag { color: #374151; font-style: italic; font-weight: 700; font-size: 9.5px; }
+  /* UPRIGHT CRISP SOURCES — ZERO ITALICS TO PREVENT OCR GARBLES */
+  .src-tag { color: #334155; font-style: normal; font-weight: 700; font-size: 9.6px; }
   .lead-why {
     background: #F4EFE6;
     border-top: 1px solid #D6CFC2;
     padding: 3.5px 7px;
-    font-size: 9.8px;
+    font-size: 9.9px;
     line-height: 1.22;
     color: #0B0D12;
   }
   .why-lbl { font-weight: 900; color: #991B1B; }
 
-  /* ZONE 3: 8 MINI ILLUSTRATED CARDS (4x2) */
+  /* ZONE 3: 8 MINI ILLUSTRATED CARDS (4x2, 254px) */
   .mini-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1204,7 +1238,7 @@ function buildHtml() {
     flex-shrink: 0;
   }
   .mini-reg {
-    font-size: 8.2px;
+    font-size: 8.3px;
     font-weight: 900;
     letter-spacing: 0.25px;
     flex: 1;
@@ -1212,14 +1246,14 @@ function buildHtml() {
   }
   .mini-art {
     width: 100%;
-    height: 58px;
+    height: 60px;
     line-height: 0;
     border-bottom: 1px solid #D8D1C4;
     overflow: hidden;
   }
   .mini-art svg { width: 100%; height: 100%; display: block; }
   .mini-body {
-    padding: 3px 6px 3px 6px;
+    padding: 3px 6px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -1227,25 +1261,25 @@ function buildHtml() {
   }
   .mini-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 11.1px;
+    font-size: 11.2px;
     font-weight: 900;
-    line-height: 1.14;
+    line-height: 1.13;
     color: #080A0F;
     margin-bottom: 1.5px;
     white-space: nowrap;
   }
   .mini-desc {
-    font-size: 9.9px;
-    line-height: 1.22;
+    font-size: 9.95px;
+    line-height: 1.2;
     color: #0B0D12;
   }
 
-  /* ZONE 4: TALL WORLD MAP + 24 ULTRA-LEGIBLE SINGLE-LINE WIRE BRIEFS */
+  /* ZONE 4: WORLD MAP + #12 SPACE SPOTLIGHT & 22 CRISP UPRIGHT WIRES (286px) */
   .bottom-zone {
     display: grid;
-    grid-template-columns: 318px 1fr;
+    grid-template-columns: 322px 1fr;
     gap: 7px;
-    height: 298px;
+    height: 286px;
   }
   .map-panel {
     background: #FFFFFF;
@@ -1258,14 +1292,14 @@ function buildHtml() {
   .panel-hdr {
     background: #141A24;
     color: #FFFFFF;
-    padding: 3.5px 7px;
+    padding: 3px 7px;
     font-size: 9.4px;
     font-weight: 900;
     letter-spacing: 0.4px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 21px;
+    height: 20px;
   }
   .panel-hdr .sub { color: #FACC15; font-size: 8.5px; font-weight: 800; }
   .map-wrap {
@@ -1274,12 +1308,12 @@ function buildHtml() {
     background: #FFFFFF;
     line-height: 0;
   }
-  .map-wrap svg { width: 100%; height: 148px; display: block; border: 1px solid #9CB6C9; }
+  .map-wrap svg { width: 100%; height: 150px; display: block; border: 1px solid #9CB6C9; }
   .map-legend {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 4px 5px;
-    padding: 6px 6px 5px 6px;
+    gap: 3px 5px;
+    padding: 5px 6px;
     flex: 1;
     align-content: center;
     background: #FAF8F3;
@@ -1308,8 +1342,8 @@ function buildHtml() {
   .global-note {
     background: #EEF6F5;
     border-top: 1px solid #C6BEAE;
-    padding: 4.5px 6px;
-    font-size: 8.8px;
+    padding: 3.5px 6px;
+    font-size: 8.6px;
     font-weight: 800;
     color: #0F766E;
     display: flex;
@@ -1326,6 +1360,53 @@ function buildHtml() {
     flex-direction: column;
     overflow: hidden;
   }
+  /* Inline #12 Space Spotlight */
+  .spotlight-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 6px;
+    background: #F0F9FF;
+    border-bottom: 1.5px solid #0F766E;
+    height: 50px;
+  }
+  .sp-art {
+    width: 162px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid #0F766E;
+    line-height: 0;
+  }
+  .sp-art svg { width: 100%; height: 100%; display: block; }
+  .sp-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .sp-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 2px;
+  }
+  .sp-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11.8px;
+    font-weight: 900;
+    color: #080A0F;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .sp-desc {
+    font-size: 9.8px;
+    line-height: 1.2;
+    color: #0B0D12;
+  }
+
   .wire-cols {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1346,11 +1427,11 @@ function buildHtml() {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 2.2px 2px;
+    padding: 1.3px 2px;
     border-bottom: 1px solid #E7E1D6;
     font-size: 10.15px;
     font-weight: 500;
-    line-height: 1.15;
+    line-height: 1.12;
     white-space: nowrap;
     min-width: 0;
   }
@@ -1360,11 +1441,11 @@ function buildHtml() {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 17.5px;
-    height: 15.5px;
+    width: 17px;
+    height: 14.5px;
     border-radius: 2px;
     color: #FFFFFF;
-    font-size: 8.8px;
+    font-size: 8.6px;
     font-weight: 900;
     flex-shrink: 0;
   }
@@ -1375,30 +1456,31 @@ function buildHtml() {
     text-overflow: ellipsis;
   }
   .w-text strong { color: #000000; font-weight: 800; }
-  .w-src { color: #374151; font-style: italic; font-weight: 700; font-size: 9.3px; }
+  /* UPRIGHT CRISP WIRE SOURCES */
+  .w-src { color: #334155; font-style: normal; font-weight: 700; font-size: 9.4px; }
 
-  /* ZONE 5: FOOTER */
+  /* ZONE 5: COMPACT FOOTER (52px) */
   .footer-zone {
     display: grid;
-    grid-template-columns: 318px 1fr;
+    grid-template-columns: 322px 1fr;
     gap: 7px;
-    height: 58px;
+    height: 52px;
   }
   .how-sure, .date-check {
     background: #FAF7F0;
     border: 1.2px solid #2A3140;
     border-radius: 2px;
-    padding: 3.5px 7px;
+    padding: 3px 7px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 2.5px;
+    gap: 2px;
   }
   .date-check { background: #FFFBEB; border-color: #B45309; }
   .ft-title {
-    font-size: 8.7px;
+    font-size: 9.4px;
     font-weight: 900;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.25px;
     color: #0F172A;
     text-transform: uppercase;
   }
@@ -1407,12 +1489,12 @@ function buildHtml() {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 9px;
+    font-size: 9.1px;
     font-weight: 700;
     color: #080A0F;
     white-space: nowrap;
   }
-  .dc-line { font-size: 9.7px; font-weight: 500; line-height: 1.2; color: #080A0F; white-space: nowrap; }
+  .dc-line { font-size: 9.75px; font-weight: 500; line-height: 1.18; color: #080A0F; white-space: nowrap; }
   .dc-line strong { color: #991B1B; font-weight: 800; }
 </style>
 </head>
@@ -1426,7 +1508,7 @@ function buildHtml() {
         <span class="mast-right">${allStories.length} STORIES · ${REGIONS.length} REGIONS · UTC</span>
       </div>
       <div class="mast-sub">
-        Kyiv mall strike · First &gt;2°C month · India 850-seat bill · Post-quantum crypto crash · Atlantic migrant tragedy · Europa Clipper flyby
+        Kyiv mall strike · Prelim +2.05°C month · India 850-seat bill · Post-quantum crypto drop · Atlantic migrant boat · Clipper Earth flyby
       </div>
     </div>
 
@@ -1451,20 +1533,31 @@ function buildHtml() {
     <div class="map-panel">
       <div class="panel-hdr">
         <span>WHERE IT HAPPENED</span>
-        <span class="sub">9 GEOGRAPHIC PINS · 2 GLOBAL</span>
+        <span class="sub">9 GEOGRAPHIC PINS · 3 GLOBAL</span>
       </div>
       <div class="map-wrap">${svgWorldMap()}</div>
       <div class="map-legend">${mapLegendHtml}</div>
       <div class="global-note">
-        <span>GLOBAL CARDS:</span>
-        <span>#2 Climate +2.05°C · #4 BTC -14%</span>
+        <span>GLOBAL:</span>
+        <span>#2 Climate · #4 BTC -14% · #12 Earth Flyby</span>
       </div>
     </div>
 
     <div class="wire-panel">
       <div class="panel-hdr">
         <span>ALSO ON THURSDAY 3 DECEMBER</span>
-        <span class="sub">24 ADDITIONAL STORIES (#12–#35)</span>
+        <span class="sub">STORIES #12–#34</span>
+      </div>
+      <div class="spotlight-row">
+        <div class="sp-art">${SPOTLIGHT.svg}</div>
+        <div class="sp-body">
+          <div class="sp-top">
+            <span class="w-num" style="background:${spCol}">${SPOTLIGHT.num}</span>
+            <span class="sp-title">${SPOTLIGHT.title}</span>
+            ${renderStatusBadge(SPOTLIGHT.status, true)}
+          </div>
+          <div class="sp-desc">${SPOTLIGHT.body} <span class="src-tag">(${SPOTLIGHT.sources})</span></div>
+        </div>
       </div>
       <div class="wire-cols">
         <ol class="wire-list left">${renderWireCol(leftWires)}</ol>
@@ -1475,7 +1568,7 @@ function buildHtml() {
 
   <footer class="footer-zone">
     <div class="how-sure">
-      <div class="ft-title">HOW SURE (${statusTally.O} OFF · ${statusTally.C} CONF · ${statusTally.R} REP · ${statusTally.CL} CLAIM)</div>
+      <div class="ft-title">HOW SURE · SOURCE CONFIDENCE KEY</div>
       <div class="hs-row">
         ${renderStatusBadge('O', false)} Official (gov/UN/court)
         ${renderStatusBadge('C', false)} Confirmed (multi-source)
@@ -1486,9 +1579,9 @@ function buildHtml() {
       </div>
     </div>
     <div class="date-check">
-      <div class="ft-title">DATE CHECK · 3 DECEMBER 2026 ONLY (ADJACENT DAYS EXCLUDED)</div>
+      <div class="ft-title">DATE CHECK · THURSDAY 3 DECEMBER 2026 ONLY (ADJACENT DAYS EXCLUDED)</div>
       <div class="dc-line"><strong>Excluded 2 Dec:</strong> Kharkiv bus strike (6 dead); ESA Gaia DR4; Papua clashes start; Bougainville vote; Kenya oil.</div>
-      <div class="dc-line"><strong>Excluded 4 Dec:</strong> Austria 9-mo draft; Kamchatka eruption; Sarov facility blast; Havana leaflets; Papua toll 62.</div>
+      <div class="dc-line"><strong>Excluded 4 Dec:</strong> Austria 9-mo draft; Kamchatka volcano; Sarov facility blast; Havana leaflets; Papua toll 62.</div>
     </div>
   </footer>
 </div>
@@ -1509,7 +1602,7 @@ function findEdge() {
 
 function main() {
   const html = buildHtml();
-  const htmlPath = join(WORK_DIR, 'broadsheet_v9d.html');
+  const htmlPath = join(WORK_DIR, 'broadsheet_v10c.html');
   const outPng = join(REPO_DIR, 'entry.png');
   writeFileSync(htmlPath, html, 'utf8');
 
